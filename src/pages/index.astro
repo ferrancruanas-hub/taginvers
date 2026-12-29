@@ -35,35 +35,16 @@ const portfolioItems = (await getCollection('portfolio'))
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+    <div class="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
       <div class="max-w-3xl">
-        <!-- Prominent Hero Brand Lockup -->
-        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
-          <img
-            src={withBase('/images/logo-symbol.png')}
-            alt=""
-            width="362"
-            height="240"
-            class="h-14 w-auto shrink-0 object-contain drop-shadow-[0_4px_16px_rgba(2,19,46,0.65)] sm:h-16 lg:h-[72px]"
-          />
-          <span class="h-10 w-px bg-gold/45 sm:h-12" aria-hidden="true"></span>
-          <div class="flex flex-col gap-2">
-            <img
-              src={withBase('/images/logo-wordmark.png')}
-              alt="TAG Invers"
-              width="836"
-              height="101"
-              class="h-6 w-auto shrink-0 object-contain drop-shadow-[0_2px_12px_rgba(2,19,46,0.75)] sm:h-8 lg:h-9"
-            />
-            <p class="eyebrow text-gold-light/90">
-              Cataluña y Costa Brava
-            </p>
-          </div>
+        <div class="flex items-center gap-4">
+          <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
+          <p class="eyebrow text-gold-light">
+            Cataluña y Costa Brava
+          </p>
         </div>
 
-        <div class="hairline-gold-left mt-7 w-28" aria-hidden="true"></div>
-
-        <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory drop-shadow-[0_2px_16px_rgba(2,19,46,0.45)] sm:text-5xl lg:text-[3.5rem]">
+        <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory drop-shadow-[0_2px_16px_rgba(2,19,46,0.45)] sm:text-5xl lg:text-6xl">
           Intermediación confidencial de hoteles, propiedades singulares y negocios únicos.
         </h1>
 

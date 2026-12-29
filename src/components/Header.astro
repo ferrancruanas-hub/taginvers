@@ -11,13 +11,22 @@ function isActive(href: string): boolean {
   }
   return currentPath === target || currentPath.startsWith(`${target}/`);
 }
+
+const languages = [
+  { code: 'es', short: 'ES', label: 'Español', active: true, soon: '' },
+  { code: 'ca', short: 'CA', label: 'Català', active: false, soon: 'Versió en català disponible pròximament.' },
+  { code: 'en', short: 'EN', label: 'English', active: false, soon: 'English version coming soon.' },
+  { code: 'fr', short: 'FR', label: 'Français', active: false, soon: 'Version française bientôt disponible.' },
+  { code: 'ru', short: 'RU', label: 'Русский', active: false, soon: 'Русская версия скоро будет доступна.' },
+  { code: 'zh', short: 'ZH', label: '中文', active: false, soon: '中文版本即将推出。' },
+];
 ---
 
 <header class="sticky top-0 z-40 border-b border-gold/25 bg-navy/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
     <a
       href={withBase('/')}
-      class="group flex items-center gap-3.5 no-underline"
+      class="group flex shrink-0 items-center gap-3.5 no-underline"
       aria-label="TAG Invers - Inicio"
     >
       <img
@@ -25,20 +34,20 @@ function isActive(href: string): boolean {
         alt=""
         width="362"
         height="240"
-        class="h-9 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
+        class="h-10 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11"
       />
-      <span class="h-6 w-px bg-gold/35" aria-hidden="true"></span>
+      <span class="h-7 w-px bg-gold/35" aria-hidden="true"></span>
       <img
         src={withBase('/images/logo-wordmark.png')}
         alt="TAG Invers"
         width="836"
         height="101"
-        class="h-4 w-auto shrink-0 object-contain transition-opacity duration-300 group-hover:opacity-90 sm:h-[18px]"
+        class="h-[17px] w-auto shrink-0 object-contain transition-opacity duration-300 group-hover:opacity-90 sm:h-5"
       />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-5 xl:gap-6 lg:flex" aria-label="Navegación principal">
       {
         es.nav.map((item) => {
           const active = isActive(item.href);
@@ -46,14 +55,14 @@ function isActive(href: string): boolean {
           return isContact ? (
             <a
               href={withBase(item.href)}
-              class="border border-gold/75 bg-navy-light px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light transition-all duration-200 hover:border-gold hover:bg-gold hover:text-navy"
+              class="whitespace-nowrap border border-gold/75 bg-navy-light px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light transition-all duration-200 hover:border-gold hover:bg-gold hover:text-navy"
             >
               {item.label}
             </a>
           ) : (
             <a
               href={withBase(item.href)}
-              class={`text-[13px] tracking-wide transition-colors duration-200 ${
+              class={`whitespace-nowrap text-[13px] tracking-wide transition-colors duration-200 ${
                 active
                   ? 'font-medium text-gold underline decoration-gold/80 underline-offset-8'
                   : 'text-limestone/80 hover:text-gold-light'
@@ -67,24 +76,87 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <!-- Mobile Menu Button -->
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="inline-flex items-center justify-center border border-gold/30 bg-navy-light p-2 text-gold-light transition-colors hover:border-gold lg:hidden"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label="Abrir menú de navegación"
-    >
-      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-      </svg>
-    </button>
+    <!-- Top-Right Controls: Language Dropdown + Mobile Menu Button -->
+    <div class="flex items-center gap-2.5">
+      <div class="relative" id="lang-switcher">
+        <button
+          id="lang-toggle"
+          type="button"
+          class="inline-flex items-center gap-1.5 border border-gold/35 bg-navy-light px-3 py-2 text-xs font-medium tracking-wider text-limestone transition-colors hover:border-gold hover:text-gold-light"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          aria-controls="lang-menu"
+          aria-label="Seleccionar idioma"
+        >
+          <svg class="h-3.5 w-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.25 0 4-4.03 4-9s-1.75-9-4-9-4 4.03-4 9 1.75 9 4 9Zm-8.5-9h17" />
+          </svg>
+          <span class="hidden sm:inline">Español</span>
+          <span class="sm:hidden">ES</span>
+          <svg class="h-3 w-3 text-gold/80 transition-transform duration-200" id="lang-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+
+        <ul
+          id="lang-menu"
+          role="listbox"
+          aria-label="Idiomas disponibles"
+          class="hidden absolute right-0 mt-2 w-44 border border-gold/35 bg-navy py-1.5 shadow-xl shadow-navy/50"
+        >
+          {
+            languages.map((lang) => (
+              <li role="option" aria-selected={lang.active ? 'true' : 'false'}>
+                <button
+                  type="button"
+                  data-lang-code={lang.code}
+                  data-lang-soon={lang.soon}
+                  class={`flex w-full items-center justify-between px-4 py-2 text-left text-xs tracking-wide transition-colors ${
+                    lang.active
+                      ? 'bg-navy-light font-semibold text-gold'
+                      : 'text-limestone/85 hover:bg-navy-light hover:text-gold-light'
+                  }`}
+                >
+                  <span>{lang.label}</span>
+                  {lang.active ? (
+                    <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+                  ) : (
+                    <span class="font-mono text-[10px] uppercase text-limestone/45">{lang.short}</span>
+                  )}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center border border-gold/30 bg-navy-light p-2 text-gold-light transition-colors hover:border-gold lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <!-- Language status notice (shown only if a coming-soon language is clicked) -->
+  <div
+    id="lang-notice"
+    role="status"
+    aria-live="polite"
+    class="hidden border-t border-gold/25 bg-navy-light px-4 py-2 text-center text-xs text-gold-light"
+  ></div>
 
   <!-- Mobile Drawer -->
   <div id="mobile-menu" class="hidden border-t border-gold/20 bg-navy-light lg:hidden">
-    <nav class="mx-auto flex max-w-6xl flex-col px-4 py-4 sm:px-6" aria-label="Navegación móvil">
+    <nav class="mx-auto flex max-w-7xl flex-col px-4 py-4 sm:px-6" aria-label="Navegación móvil">
       {
         es.nav.map((item) => {
           const active = isActive(item.href);
@@ -116,4 +188,51 @@ function isActive(href: string): boolean {
       mobileMenu.classList.toggle('hidden');
     });
   }
+
+  const langSwitcher = document.getElementById('lang-switcher');
+  const langToggle = document.getElementById('lang-toggle');
+  const langMenu = document.getElementById('lang-menu');
+  const langChevron = document.getElementById('lang-chevron');
+  const langNotice = document.getElementById('lang-notice');
+  let noticeTimer: number | undefined;
+
+  function setLangOpen(open: boolean) {
+    langToggle?.setAttribute('aria-expanded', String(open));
+    langMenu?.classList.toggle('hidden', !open);
+    langChevron?.classList.toggle('rotate-180', open);
+  }
+
+  langToggle?.addEventListener('click', () => {
+    const isOpen = langToggle.getAttribute('aria-expanded') === 'true';
+    setLangOpen(!isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (langSwitcher && !langSwitcher.contains(e.target as Node)) {
+      setLangOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setLangOpen(false);
+    }
+  });
+
+  langMenu?.querySelectorAll<HTMLButtonElement>('button[data-lang-code]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const soonMsg = btn.dataset.langSoon;
+      setLangOpen(false);
+      if (soonMsg && langNotice) {
+        langNotice.textContent = soonMsg;
+        langNotice.classList.remove('hidden');
+        window.clearTimeout(noticeTimer);
+        noticeTimer = window.setTimeout(() => {
+          langNotice.classList.add('hidden');
+        }, 4500);
+      } else if (langNotice) {
+        langNotice.classList.add('hidden');
+      }
+    });
+  });
 </script>
