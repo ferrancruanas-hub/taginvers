@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { es } from '../i18n/es';
+import { withBase } from '../utils/paths';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Primer contacto y cualificación',
+    body: 'Mantenemos una conversación inicial confidencial para entender el mandato: criterios de inversión o motivación de venta, horizonte temporal y encaje preliminar.',
+  },
+  {
+    num: '02',
+    title: 'Acuerdo de confidencialidad (NDA)',
+    body: 'Antes de compartir cualquier dato identificativo, formalizamos un acuerdo de confidencialidad bilateral y verificamos la identidad y capacidad del interesado.',
+  },
+  {
+    num: '03',
+    title: 'Entrega de dossier y análisis',
+    body: 'Facilitamos la documentación estructurada del activo (situación urbanística, operativa y financiera disponible) para su estudio preliminar con sus asesores.',
+  },
+  {
+    num: '04',
+    title: 'Visitas privadas y negociación',
+    body: 'Coordinamos visitas discretas sin interferir en la actividad diaria del negocio ni alertar a terceros, y canalizamos las ofertas indicativas y la negociación directa.',
+  },
+  {
+    num: '05',
+    title: 'Due diligence y cierre',
+    body: 'Acompañamos la fase de auditoría técnica, legal y fiscal junto a los despachos de confianza de ambas partes hasta la firma de arras y escritura pública ante notario.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cómo trabajamos"
+  description="Proceso paso a paso en TAG Invers: desde el primer contacto y la firma del acuerdo de confidencialidad hasta la due diligence y el cierre."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Metodología
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Cómo trabajamos
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+        Un protocolo claro y secuencial diseñado para proteger la confidencialidad del propietario y ofrecer seguridad jurídica y documental al inversor.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ivory py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <ol class="space-y-8">
+        {
+          steps.map((step) => (
+            <li class="flex flex-col gap-4 border-b border-border-warm pb-8 last:border-b-0 sm:flex-row sm:gap-8">
+              <span class="font-mono text-lg font-semibold text-bronze">{step.num}</span>
+              <div>
+                <h2 class="font-serif text-2xl font-medium text-slate-deep">{step.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-muted sm:text-base">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-12 border border-border-warm bg-limestone p-8 text-center">
+        <h2 class="font-serif text-2xl font-medium text-slate-deep">
+          ¿Quiere iniciar una conversación?
+        </h2>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <a
+            href={withBase('/contacto?perfil=inversor')}
+            class="border border-slate-deep bg-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+          >
+            {es.cta.invest}
+          </a>
+          <a
+            href={withBase('/contacto?perfil=propietario')}
+            class="border border-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors hover:bg-slate-deep hover:text-limestone"
+          >
+            {es.cta.sell}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Local planning & OS files (never commit)
+APPROVED_PLAN.md
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página solicitada no está disponible en TAG Invers."
+>
+  <section class="bg-limestone py-24 sm:py-32">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-bronze">Error 404</p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Página no encontrada
+      </h1>
+      <p class="mt-4 text-sm leading-relaxed text-slate-muted sm:text-base">
+        El enlace que ha seguido no está disponible o ha cambiado de ubicación.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href={withBase('/')}
+          class="border border-slate-deep bg-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+        >
+          Volver al inicio
+        </a>
+        <a
+          href={withBase('/cartera')}
+          class="border border-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors hover:bg-slate-deep hover:text-limestone"
+        >
+          Ver cartera
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

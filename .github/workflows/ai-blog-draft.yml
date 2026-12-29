@@ -1,0 +1,73 @@
+name: Generate AI Blog Draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Tema opcional (ej. fiscalidad hotelera en Cataluña, licencia turística Costa Brava)'
+        required: false
+        default: ''
+  # Descomentar cuando se desee activar generación semanal automática:
+  # schedule:
+  #   - cron: '0 8 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Check for existing open draft PRs
+        id: check_prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN_COUNT=$(gh pr list --state open --search "head:draft/blog-" --json number --jq 'length')
+          echo "open_count=$OPEN_COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$OPEN_COUNT" -gt 0 ]; then
+            echo "Ya existe un borrador pendiente de revisión. Revíselo o ciérrelo antes de generar otro."
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: 22
+
+      - name: Generate draft article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRAFT_TOPIC: ${{ inputs.topic }}
+        run: node scripts/generate-blog-draft.mjs
+
+      - name: Create Pull Request for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SLUG=$(cat .draft-slug)
+          rm -f .draft-slug
+          BRANCH="draft/blog-${SLUG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "src/content/blog/es/${SLUG}.md"
+          git commit -m "docs(blog): borrador IA para revisión (${SLUG})"
+          git push -u origin "$BRANCH"
+
+          gh pr create \
+            --title "Borrador de blog: ${SLUG}" \
+            --body "## Borrador generado automáticamente (requiere revisión humana)
+
+          Este artículo tiene \`draft: true\` y **no se publicará** hasta que se apruebe y fusione esta Pull Request con \`draft: false\`.
+
+          ### Lista de comprobación obligatoria antes de publicar
+          - [ ] Verificar que todos los enlaces en \`sources\` funcionan y son fuentes fiables.
+          - [ ] Confirmar la vigencia de datos legales, urbanísticos o fiscales (normativa estatal vs. Cataluña).
+          - [ ] Comprobar que no hay cifras inventadas, promesas de rentabilidad ni asesoramiento legal/fiscal vinculante.
+          - [ ] Revisar tono editorial (español de España, sobrio y profesional).
+          - [ ] Cambiar \`draft: false\` en el frontmatter antes de hacer merge."

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import { getCollection } from 'astro:content';
+import { es } from '../i18n/es';
+
+const items = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+
+const assetTypes = Array.from(new Set(items.map((i) => i.data.assetType)));
+const areas = Array.from(new Set(items.map((i) => i.data.area)));
+const statuses = Array.from(new Set(items.map((i) => i.data.status)));
+---
+
+<BaseLayout
+  title="Cartera confidencial"
+  description="Oportunidades de inversión anónimas y fuera de mercado en Cataluña y la Costa Brava: hoteles, propiedades singulares y negocios únicos."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Acceso reservado
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Cartera confidencial
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+        Todas las oportunidades se publican de forma estrictamente anónima. Seleccione una referencia para solicitar más información previa firma de acuerdo de confidencialidad.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-limestone py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Filters -->
+      <div class="grid gap-4 border border-border-warm bg-ivory p-5 sm:grid-cols-4">
+        <div>
+          <label for="filter-type" class="block text-xs font-medium uppercase tracking-wider text-slate-muted">
+            {es.portfolio.filters.assetType}
+          </label>
+          <select
+            id="filter-type"
+            class="mt-1.5 w-full border border-border-warm bg-limestone px-3 py-2 text-sm text-slate-deep"
+          >
+            <option value="">{es.portfolio.filters.all}</option>
+            {assetTypes.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-area" class="block text-xs font-medium uppercase tracking-wider text-slate-muted">
+            {es.portfolio.filters.area}
+          </label>
+          <select
+            id="filter-area"
+            class="mt-1.5 w-full border border-border-warm bg-limestone px-3 py-2 text-sm text-slate-deep"
+          >
+            <option value="">{es.portfolio.filters.all}</option>
+            {areas.map((a) => <option value={a}>{a}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-status" class="block text-xs font-medium uppercase tracking-wider text-slate-muted">
+            {es.portfolio.filters.status}
+          </label>
+          <select
+            id="filter-status"
+            class="mt-1.5 w-full border border-border-warm bg-limestone px-3 py-2 text-sm text-slate-deep"
+          >
+            <option value="">{es.portfolio.filters.all}</option>
+            {statuses.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </div>
+
+        <div class="flex items-end">
+          <button
+            id="filter-reset"
+            type="button"
+            class="w-full border border-border-warm bg-ivory px-4 py-2 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors hover:border-slate-deep"
+          >
+            {es.portfolio.filters.reset}
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="portfolio-grid" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          items.map((item) => (
+            <PortfolioCard
+              referenceCode={item.data.referenceCode}
+              assetType={item.data.assetType}
+              area={item.data.area}
+              priceRange={item.data.priceRange}
+              status={item.data.status}
+            />
+          ))
+        }
+      </div>
+
+      <p
+        id="portfolio-empty"
+        class="mt-10 hidden border border-border-warm bg-ivory p-8 text-center text-sm text-slate-muted"
+      >
+        {es.portfolio.filters.empty}
+      </p>
+
+      <!-- Disclaimer -->
+      <p class="mt-12 border-t border-border-warm pt-6 text-xs leading-relaxed text-slate-muted">
+        {es.portfolio.disclaimer}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const typeSelect = document.getElementById('filter-type') as HTMLSelectElement | null;
+  const areaSelect = document.getElementById('filter-area') as HTMLSelectElement | null;
+  const statusSelect = document.getElementById('filter-status') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('filter-reset');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.portfolio-card'));
+  const emptyMsg = document.getElementById('portfolio-empty');
+
+  function applyFilters() {
+    const typeVal = typeSelect?.value ?? '';
+    const areaVal = areaSelect?.value ?? '';
+    const statusVal = statusSelect?.value ?? '';
+
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const matchType = !typeVal || card.dataset.type === typeVal;
+      const matchArea = !areaVal || card.dataset.area === areaVal;
+      const matchStatus = !statusVal || card.dataset.status === statusVal;
+      const show = matchType && matchArea && matchStatus;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount += 1;
+    });
+
+    emptyMsg?.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  typeSelect?.addEventListener('change', applyFilters);
+  areaSelect?.addEventListener('change', applyFilters);
+  statusSelect?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    if (typeSelect) typeSelect.value = '';
+    if (areaSelect) areaSelect.value = '';
+    if (statusSelect) statusSelect.value = '';
+    applyFilters();
+  });
+</script>

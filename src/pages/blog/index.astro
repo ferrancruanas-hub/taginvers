@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { es } from '../../i18n/es';
+import { withBase } from '../../utils/paths';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = Array.from(new Set(posts.map((p) => p.data.category)));
+
+const dateFormatter = new Intl.DateTimeFormat('es-ES', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title="Blog para inversores"
+  description="Análisis y artículos sobre inversión hotelera, propiedades singulares, tendencias de mercado, regulación y fiscalidad en Cataluña y la Costa Brava."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Análisis y criterio
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Blog para inversores
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+        Notas sobre el mercado de la Costa Brava y Cataluña, tendencias en hotelería y residencial prime, marco regulatorio y fiscalidad de operaciones.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-limestone py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <!-- Category filter pills -->
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          class="blog-filter-btn border border-slate-deep bg-slate-deep px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-limestone"
+          data-category=""
+        >
+          {es.blog.allCategories}
+        </button>
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              class="blog-filter-btn border border-border-warm bg-ivory px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-muted transition-colors hover:border-slate-deep hover:text-slate-deep"
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Articles list -->
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          posts.map((post) => (
+            <article
+              class="blog-card flex flex-col justify-between border border-border-warm bg-ivory p-7 transition-colors hover:border-bronze"
+              data-category={post.data.category}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs text-slate-muted">
+                  <span class="font-semibold uppercase tracking-wider text-bronze-dark">
+                    {post.data.category}
+                  </span>
+                  <span>{post.data.readingTimeMinutes} min lectura</span>
+                </div>
+                <h2 class="mt-3 font-serif text-2xl font-medium leading-snug text-slate-deep">
+                  <a href={withBase(`/blog/${post.id}`)} class="hover:text-bronze-dark">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+                  {post.data.description}
+                </p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between border-t border-border-warm pt-4 text-xs text-slate-muted">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {dateFormatter.format(post.data.pubDate)}
+                </time>
+                <a
+                  href={withBase(`/blog/${post.id}`)}
+                  class="font-semibold uppercase tracking-widest text-slate-deep hover:text-bronze-dark"
+                >
+                  {es.blog.readMore} →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-12 border-t border-border-warm pt-6 text-xs text-slate-muted">
+        {es.blog.disclaimer}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.blog-filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.blog-card'));
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.category ?? '';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-slate-deep', active);
+        b.classList.toggle('text-limestone', active);
+        b.classList.toggle('border-slate-deep', active);
+        b.classList.toggle('bg-ivory', !active);
+        b.classList.toggle('text-slate-muted', !active);
+        b.classList.toggle('border-border-warm', !active);
+      });
+
+      cards.forEach((card) => {
+        const show = !selected || card.dataset.category === selected;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,69 @@
+---
+import { es } from '../i18n/es';
+import { withBase } from '../utils/paths';
+
+export interface Props {
+  referenceCode: string;
+  assetType: string;
+  area: string;
+  priceRange: string;
+  status: 'Disponible' | 'En proceso' | 'Reservado';
+}
+
+const { referenceCode, assetType, area, priceRange, status } = Astro.props;
+
+const statusStyles: Record<Props['status'], string> = {
+  Disponible: 'border-emerald-800/30 bg-emerald-950/5 text-emerald-900',
+  'En proceso': 'border-bronze/40 bg-bronze/10 text-bronze-dark',
+  Reservado: 'border-slate-muted/30 bg-slate-muted/10 text-slate-muted',
+};
+
+const contactHref = withBase(`/contacto?perfil=inversor&ref=${encodeURIComponent(referenceCode)}`);
+---
+
+<article
+  class="portfolio-card flex flex-col justify-between border border-border-warm bg-ivory p-6 transition-colors hover:border-bronze"
+  data-type={assetType}
+  data-area={area}
+  data-status={status}
+>
+  <div>
+    <div class="flex items-center justify-between gap-3 border-b border-border-warm pb-4">
+      <div>
+        <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-muted">
+          {es.portfolio.labels.reference}
+        </span>
+        <span class="font-mono text-base font-semibold tracking-wide text-slate-deep">
+          {referenceCode}
+        </span>
+      </div>
+      <span class={`border px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider ${statusStyles[status]}`}>
+        {status}
+      </span>
+    </div>
+
+    <dl class="mt-5 space-y-3.5 text-sm">
+      <div class="flex items-baseline justify-between gap-4">
+        <dt class="text-slate-muted">{es.portfolio.labels.assetType}</dt>
+        <dd class="text-right font-medium text-slate-deep">{assetType}</dd>
+      </div>
+      <div class="flex items-baseline justify-between gap-4">
+        <dt class="text-slate-muted">{es.portfolio.labels.area}</dt>
+        <dd class="text-right font-medium text-slate-deep">{area}</dd>
+      </div>
+      <div class="flex items-baseline justify-between gap-4">
+        <dt class="text-slate-muted">{es.portfolio.labels.priceRange}</dt>
+        <dd class="text-right font-semibold text-bronze-dark">{priceRange}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="mt-6 border-t border-border-warm pt-5">
+    <a
+      href={contactHref}
+      class="block w-full border border-slate-deep bg-slate-deep px-4 py-2.5 text-center text-xs font-medium uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+    >
+      {es.cta.requestInfo}
+    </a>
+  </div>
+</article>

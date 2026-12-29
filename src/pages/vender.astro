@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Vender tu activo"
+  description="Venda su hotel, propiedad singular o negocio en Cataluña y la Costa Brava de forma confidencial, sin exposición en portales públicos."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Propietarios
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Vender su activo con total discreción
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-muted sm:text-lg">
+        Sabemos que poner en venta un hotel en funcionamiento, una propiedad familiar o un negocio consolidado exige el máximo sigilo frente a empleados, clientes, competidores y entorno local.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-border-warm bg-ivory py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div class="border border-border-warm bg-limestone/40 p-6">
+          <h2 class="font-serif text-2xl font-medium text-slate-deep">Cero exposición pública</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+            No publicamos fotografías reconocibles, direcciones ni nombres comerciales en portales inmobiliarios ni redes sociales.
+          </p>
+        </div>
+        <div class="border border-border-warm bg-limestone/40 p-6">
+          <h2 class="font-serif text-2xl font-medium text-slate-deep">Compradores filtrados</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+            Contactamos únicamente con inversores y grupos familiares o hoteleros cuya solvencia y mandato encajan con su activo.
+          </p>
+        </div>
+        <div class="border border-border-warm bg-limestone/40 p-6">
+          <h2 class="font-serif text-2xl font-medium text-slate-deep">Control en cada paso</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+            Usted decide qué información se comparte y cuándo, siempre tras la firma de un acuerdo de confidencialidad.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 border border-bronze/40 bg-limestone p-8">
+        <h2 class="font-serif text-2xl font-medium text-slate-deep">
+          Hablemos de forma confidencial
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+          Para el primer contacto no es necesario enviarnos documentación ni revelar la identidad exacta del activo. Concertaremos una llamada privada para valorar su situación.
+        </p>
+        <a
+          href={withBase('/contacto?perfil=propietario')}
+          class="mt-6 inline-block border border-slate-deep bg-slate-deep px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+        >
+          Contactar como propietario
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

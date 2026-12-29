@@ -1,0 +1,73 @@
+---
+import { es } from '../i18n/es';
+import { withBase } from '../utils/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border-warm bg-slate-deep text-limestone">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a href={withBase('/')} class="font-serif text-2xl font-semibold tracking-wide text-limestone">
+          TAG <span class="text-bronze">INVERS</span>
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-limestone/75">
+          {es.footer.description}
+        </p>
+        <p class="mt-4 text-xs uppercase tracking-widest text-bronze">
+          {es.brand.location}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-widest text-bronze">
+          {es.footer.sectionsTitle}
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            es.nav.slice(1, 7).map((item) => (
+              <li>
+                <a href={withBase(item.href)} class="text-limestone/80 transition-colors hover:text-limestone">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-widest text-bronze">
+          {es.footer.legalTitle}
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            es.footer.legalLinks.map((item) => (
+              <li>
+                <a href={withBase(item.href)} class="text-limestone/80 transition-colors hover:text-limestone">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-6 border-t border-limestone/15 pt-4 text-xs text-limestone/70">
+          <p class="font-medium text-limestone/90">{es.footer.contactTitle}</p>
+          <p class="mt-1">Email: [PENDING]</p>
+          <p>Teléfono: [PENDING]</p>
+          <p class="mt-2">
+            <a href={withBase('/contacto')} class="text-bronze underline underline-offset-4 hover:text-limestone">
+              Formulario confidencial →
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-limestone/15 pt-6 text-xs text-limestone/60 sm:flex-row sm:items-center">
+      <p>© {year} {es.footer.copyright}</p>
+      <p>{es.footer.pendingNotice}</p>
+    </div>
+  </div>
+</footer>

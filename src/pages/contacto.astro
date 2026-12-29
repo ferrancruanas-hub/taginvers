@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { es } from '../i18n/es';
+import { withBase } from '../utils/paths';
+
+// Replace '[PENDING]' with your public Formspree or Web3Forms endpoint URL when ready.
+const FORM_ENDPOINT = '[PENDING]';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacto confidencial con TAG Invers para inversores y propietarios de activos singulares en Cataluña y la Costa Brava."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Primer contacto
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Contacto confidencial
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+        Indique si nos escribe como inversor o como propietario y nos pondremos en contacto con usted directamente.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ivory py-14 sm:py-16">
+    <div class="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <!-- Form -->
+      <div class="lg:col-span-2">
+        <div class="mb-6 border-l-2 border-bronze bg-limestone p-4 text-xs leading-relaxed text-slate-muted">
+          {es.contact.confidentialityWarning}
+        </div>
+
+        <form
+          id="contact-form"
+          data-endpoint={FORM_ENDPOINT}
+          class="space-y-6 border border-border-warm bg-limestone/40 p-6 sm:p-8"
+          novalidate
+        >
+          <!-- Honeypot anti-spam -->
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <!-- Profile Selector -->
+          <fieldset>
+            <legend class="text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              Perfil *
+            </legend>
+            <div class="mt-2.5 grid grid-cols-2 gap-3">
+              <label class="profile-option flex cursor-pointer items-center justify-center border border-slate-deep bg-slate-deep px-4 py-3 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors">
+                <input
+                  type="radio"
+                  name="perfil"
+                  value="Inversor"
+                  class="sr-only"
+                  checked
+                />
+                <span>Soy inversor</span>
+              </label>
+              <label class="profile-option flex cursor-pointer items-center justify-center border border-border-warm bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors">
+                <input
+                  type="radio"
+                  name="perfil"
+                  value="Propietario"
+                  class="sr-only"
+                />
+                <span>Soy propietario</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Investor-specific field -->
+          <div id="field-referencia">
+            <label for="referencia" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              Referencia de oportunidad (opcional)
+            </label>
+            <input
+              id="referencia"
+              name="referencia"
+              type="text"
+              placeholder="Ej. TI-01"
+              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+            />
+          </div>
+
+          <!-- Owner-specific fields -->
+          <div id="fields-propietario" class="hidden grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="tipo_activo" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+                Tipología general (opcional)
+              </label>
+              <select
+                id="tipo_activo"
+                name="tipo_activo"
+                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              >
+                <option value="">Seleccionar...</option>
+                <option value="Hotel / Activo turístico">Hotel / Activo turístico</option>
+                <option value="Propiedad singular / Lujo">Propiedad singular / Lujo</option>
+                <option value="Negocio único">Negocio único</option>
+              </select>
+            </div>
+            <div>
+              <label for="zona_general" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+                Zona general (opcional)
+              </label>
+              <select
+                id="zona_general"
+                name="zona_general"
+                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              >
+                <option value="">Seleccionar...</option>
+                <option value="Costa Brava">Costa Brava</option>
+                <option value="Barcelona y entorno">Barcelona y entorno</option>
+                <option value="Resto de Cataluña">Resto de Cataluña</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+                Nombre y apellidos *
+              </label>
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                autocomplete="name"
+                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+                Correo electrónico *
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              Teléfono (opcional)
+            </label>
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+            />
+          </div>
+
+          <div>
+            <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              Mensaje *
+            </label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              required
+              placeholder="Indique brevemente su interés o disponibilidad para una llamada inicial (sin datos sensibles)."
+              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+            ></textarea>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <input
+              id="rgpd"
+              name="rgpd"
+              type="checkbox"
+              required
+              class="mt-1 h-4 w-4 accent-slate-deep"
+            />
+            <label for="rgpd" class="text-xs leading-relaxed text-slate-muted">
+              He leído y acepto la{' '}
+              <a href={withBase('/politica-de-privacidad')} class="text-slate-deep underline underline-offset-4">
+                Política de privacidad
+              </a>{' '}
+              para el tratamiento de mis datos con el fin de atender esta consulta. *
+            </label>
+          </div>
+
+          <div id="form-feedback" class="hidden border p-4 text-sm" role="status" aria-live="polite"></div>
+
+          <button
+            id="submit-btn"
+            type="submit"
+            class="w-full border border-slate-deep bg-slate-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze disabled:opacity-50 sm:w-auto"
+          >
+            Enviar consulta confidencial
+          </button>
+        </form>
+      </div>
+
+      <!-- Direct Contact Info -->
+      <aside class="space-y-6">
+        <div class="border border-border-warm bg-limestone/40 p-6">
+          <h2 class="font-serif text-2xl font-medium text-slate-deep">
+            Contacto directo
+          </h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-muted">Correo</dt>
+              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-muted">Teléfono</dt>
+              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-muted">Ámbito</dt>
+              <dd class="mt-0.5 font-medium text-slate-deep">Cataluña y Costa Brava</dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-muted">Oficina</dt>
+              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const refInput = document.getElementById('referencia') as HTMLInputElement | null;
+  const refWrapper = document.getElementById('field-referencia');
+  const ownerFields = document.getElementById('fields-propietario');
+  const profileRadios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="perfil"]'));
+
+  function syncProfileUI() {
+    const selected = profileRadios.find((r) => r.checked)?.value ?? 'Inversor';
+    const isOwner = selected === 'Propietario';
+
+    refWrapper?.classList.toggle('hidden', isOwner);
+    ownerFields?.classList.toggle('hidden', !isOwner);
+    ownerFields?.classList.toggle('grid', isOwner);
+
+    profileRadios.forEach((radio) => {
+      const label = radio.closest('.profile-option');
+      if (!label) return;
+      const active = radio.checked;
+      label.classList.toggle('bg-slate-deep', active);
+      label.classList.toggle('text-limestone', active);
+      label.classList.toggle('border-slate-deep', active);
+      label.classList.toggle('bg-ivory', !active);
+      label.classList.toggle('text-slate-deep', !active);
+      label.classList.toggle('border-border-warm', !active);
+    });
+  }
+
+  // Pre-fill from URL query parameters (?perfil=propietario&ref=TI-01)
+  const params = new URLSearchParams(window.location.search);
+  const perfilParam = params.get('perfil')?.toLowerCase();
+  const refParam = params.get('ref');
+
+  if (perfilParam === 'propietario') {
+    const ownerRadio = profileRadios.find((r) => r.value === 'Propietario');
+    if (ownerRadio) ownerRadio.checked = true;
+  }
+  if (refParam && refInput) {
+    refInput.value = refParam;
+  }
+  syncProfileUI();
+
+  profileRadios.forEach((r) => r.addEventListener('change', syncProfileUI));
+
+  function showFeedback(type: 'success' | 'error' | 'warning', message: string) {
+    if (!feedback) return;
+    feedback.className = 'border p-4 text-sm';
+    if (type === 'success') {
+      feedback.classList.add('border-emerald-800/30', 'bg-emerald-950/5', 'text-emerald-900');
+    } else if (type === 'warning') {
+      feedback.classList.add('border-bronze/50', 'bg-bronze/10', 'text-slate-deep');
+    } else {
+      feedback.classList.add('border-red-800/30', 'bg-red-950/5', 'text-red-900');
+    }
+    feedback.textContent = message;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint ?? '';
+    if (!endpoint || endpoint === '[PENDING]') {
+      showFeedback(
+        'warning',
+        'El envío automático del formulario está pendiente de configuración ([PENDING]). Por favor, utilice el contacto directo cuando esté habilitado.'
+      );
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const formData = new FormData(form);
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        syncProfileUI();
+        showFeedback('success', 'Gracias. Hemos recibido su consulta y le responderemos de forma confidencial.');
+      } else {
+        showFeedback('error', 'No se pudo enviar la consulta en este momento. Inténtelo de nuevo más tarde.');
+      }
+    } catch {
+      showFeedback('error', 'Error de conexión al enviar el formulario. Inténtelo de nuevo más tarde.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+</script>

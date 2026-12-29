@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Qué hacemos"
+  description="Servicios de intermediación y asesoramiento patrimonial para compradores y propietarios de hoteles, propiedades de lujo y negocios únicos en Cataluña."
+>
+  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+        Servicios y activos
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+        Qué hacemos
+      </h1>
+      <p class="mt-5 text-base leading-relaxed text-slate-muted sm:text-lg">
+        En TAG Invers acompañamos operaciones de compraventa de activos singulares en Cataluña y la Costa Brava, poniendo la discreción, el análisis realista y el trato directo en el centro de cada mandato.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-border-warm bg-ivory py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl font-medium text-slate-deep">
+        Cómo ayudamos a cada parte
+      </h2>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        <div class="border border-border-warm bg-limestone/40 p-7">
+          <h3 class="font-serif text-2xl font-medium text-slate-deep">
+            Para propietarios (Mandato de venta)
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-muted">
+            <li>• Análisis inicial de posicionamiento y rango realista de mercado.</li>
+            <li>• Preparación de documentación ciega (*teaser*) sin revelar identidad ni ubicación exacta.</li>
+            <li>• Selección y cualificación financiera de potenciales compradores bajo NDA.</li>
+            <li>• Coordinación discreta de visitas, negociación y acompañamiento hasta notaría.</li>
+          </ul>
+          <a
+            href={withBase('/vender')}
+            class="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-bronze-dark underline underline-offset-4"
+          >
+            Información para propietarios →
+          </a>
+        </div>
+
+        <div class="border border-border-warm bg-limestone/40 p-7">
+          <h3 class="font-serif text-2xl font-medium text-slate-deep">
+            Para inversores (Búsqueda y adquisición)
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-muted">
+            <li>• Acceso a oportunidades fuera de mercado (*off-market*) filtradas según mandato.</li>
+            <li>• Información estructurada y verificada tras la firma de confidencialidad.</li>
+            <li>• Interlocución directa con la propiedad y coordinación con sus asesores técnicos y legales.</li>
+            <li>• Búsqueda proactiva a medida cuando el perfil de activo no figura en cartera pública.</li>
+          </ul>
+          <a
+            href={withBase('/cartera')}
+            class="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-bronze-dark underline underline-offset-4"
+          >
+            Ver cartera confidencial →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-limestone py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl font-medium text-slate-deep">
+        Tipologías de activos
+      </h2>
+      <div class="mt-8 space-y-6">
+        <div class="border-l-2 border-bronze pl-6">
+          <h3 class="font-serif text-2xl font-medium text-slate-deep">Hoteles y activos turísticos</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+            Establecimientos hoteleros urbanos y vacacionales, hoteles boutique, aparthoteles y proyectos turísticos con potencial de reposicionamiento en la Costa Brava, Girona y Barcelona.
+          </p>
+        </div>
+        <div class="border-l-2 border-bronze pl-6">
+          <h3 class="font-serif text-2xl font-medium text-slate-deep">Propiedades de lujo y singulares</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+            Villas en primera línea o zonas prime, masías catalogadas, fincas agrícolas o forestales con vivienda señorial y activos residenciales de alto valor patrimonial.
+          </p>
+        </div>
+        <div class="border-l-2 border-bronze pl-6">
+          <h3 class="font-serif text-2xl font-medium text-slate-deep">Negocios únicos</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+            Empresas y explotaciones singulares con arraigo territorial: bodegas, restauración de referencia, instalaciones deportivas o náuticas y negocios familiares en relevo generacional.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
