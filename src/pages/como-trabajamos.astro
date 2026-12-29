@@ -30,11 +30,46 @@ const steps = [
     body: 'Acompañamos la fase de auditoría técnica, legal y fiscal junto a los despachos de confianza de ambas partes hasta la firma de arras y escritura pública ante notario.',
   },
 ];
+const faqs = [
+  {
+    q: '¿Qué tipo de activos intermedia TAG Invers?',
+    a: 'TAG Invers se especializa en tres categorías en Cataluña y la Costa Brava: hoteles y activos turísticos, propiedades de lujo y singulares (villas, masías y fincas) y negocios únicos consolidados.',
+  },
+  {
+    q: '¿Por qué no aparecen fotografías ni direcciones en la cartera?',
+    a: 'Por confidencialidad. Todas las oportunidades se muestran únicamente con referencia anónima, tipología, zona general, rango orientativo y estado para proteger a propietarios, equipos y negocios en funcionamiento.',
+  },
+  {
+    q: '¿Cómo se accede al dossier completo de una oportunidad?',
+    a: 'Tras el primer contacto y la cualificación preliminar del perfil inversor, se firma un acuerdo de confidencialidad bilateral (NDA) antes de entregar el dossier estructurado o coordinar una visita privada.',
+  },
+  {
+    q: '¿En qué ámbito geográfico opera TAG Invers?',
+    a: 'El foco principal es Cataluña y la Costa Brava, incluyendo Girona, el Empordà y Barcelona y su entorno.',
+  },
+];
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Cómo trabajamos"
   description="Proceso paso a paso en TAG Invers: desde el primer contacto y la firma del acuerdo de confidencialidad hasta la due diligence y el cierre."
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Cómo trabajamos', path: '/como-trabajamos/' },
+  ]}
+  jsonLd={faqJsonLd}
 >
   <section class="border-b border-gold/25 bg-navy py-20 text-limestone sm:py-24">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -68,6 +103,24 @@ const steps = [
           ))
         }
       </ol>
+
+      <!-- Preguntas frecuentes -->
+      <div class="mt-20 border-t border-border-warm pt-16">
+        <p class="eyebrow text-gold-dark">Preguntas frecuentes</p>
+        <h2 class="mt-2 font-serif text-3xl font-medium text-navy">
+          Dudas habituales sobre el proceso
+        </h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {
+            faqs.map((item) => (
+              <div class="surface-elevated p-6">
+                <h3 class="font-serif text-xl font-medium text-navy">{item.q}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-muted">{item.a}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
 
       <div class="mt-16 border border-gold/30 bg-navy p-10 text-center text-limestone sm:p-12">
         <p class="eyebrow text-gold">Primer paso</p>

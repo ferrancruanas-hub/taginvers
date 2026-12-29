@@ -5,12 +5,19 @@ import Footer from '../components/Footer.astro';
 import { toAbsoluteUrl, withBase } from '../utils/paths';
 import { es } from '../i18n/es';
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 export interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
-  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -18,27 +25,107 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  noindex = false,
+  breadcrumbs,
   jsonLd,
 } = Astro.props;
 
 const fullTitle = title === es.brand.name ? title : `${title} | ${es.brand.name}`;
-const canonicalUrl = toAbsoluteUrl(
-  canonicalPath.startsWith(import.meta.env.BASE_URL)
-    ? canonicalPath.slice(import.meta.env.BASE_URL.length) || '/'
-    : canonicalPath,
-  Astro.site
-);
-const ogImageUrl = toAbsoluteUrl('/og-image.svg', Astro.site);
+const rawSubpath = canonicalPath.startsWith(import.meta.env.BASE_URL)
+  ? canonicalPath.slice(import.meta.env.BASE_URL.length) || '/'
+  : canonicalPath;
+const normalizedSubpath =
+  rawSubpath === '/' || rawSubpath.endsWith('/') || rawSubpath.includes('.')
+    ? rawSubpath
+    : `${rawSubpath}/`;
 
-const defaultJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+const canonicalUrl = toAbsoluteUrl(normalizedSubpath, Astro.site);
+const homeUrl = toAbsoluteUrl('/', Astro.site);
+const ogImageUrl = toAbsoluteUrl('/images/costa-brava-amanecer.jpg', Astro.site);
+const logoUrl = toAbsoluteUrl('/images/logo-tag-invers.png', Astro.site);
+
+const organizationId = `${homeUrl}#organization`;
+const websiteId = `${homeUrl}#website`;
+
+const organizationNode = {
+  '@type': ['ProfessionalService', 'Organization'],
+  '@id': organizationId,
   name: es.brand.name,
-  description: es.brand.tagline,
-  url: toAbsoluteUrl('/', Astro.site),
-  areaServed: ['Cataluña', 'Costa Brava'],
+  url: homeUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: logoUrl,
+  },
+  image: ogImageUrl,
+  description: es.footer.description,
+  inLanguage: 'es-ES',
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Cataluña' },
+    { '@type': 'Place', name: 'Costa Brava' },
+    { '@type': 'AdministrativeArea', name: 'Girona' },
+    { '@type': 'AdministrativeArea', name: 'Barcelona' },
+  ],
+  knowsAbout: [
+    'Intermediación hotelera en Cataluña y Costa Brava',
+    'Compraventa off-market de propiedades de lujo y singulares',
+    'Transmisión confidencial de negocios únicos',
+    'Asesoramiento patrimonial bajo acuerdo de confidencialidad (NDA)',
+  ],
 };
-const structuredData = jsonLd ?? defaultJsonLd;
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: es.brand.name,
+  url: homeUrl,
+  inLanguage: 'es-ES',
+  publisher: { '@id': organizationId },
+};
+
+const webpageNode = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: fullTitle,
+  description,
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': websiteId },
+  about: { '@id': organizationId },
+};
+
+const graphNodes: Record<string, unknown>[] = [organizationNode, websiteNode, webpageNode];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: toAbsoluteUrl(
+        item.path === '/' || item.path.endsWith('/') ? item.path : `${item.path}/`,
+        Astro.site
+      ),
+    })),
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    graphNodes.push(...jsonLd);
+  } else {
+    graphNodes.push(jsonLd);
+  }
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+};
+
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!doctype html>
@@ -48,8 +135,14 @@ const structuredData = jsonLd ?? defaultJsonLd;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es-ES" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt — Índice para modelos de IA" href={withBase('/llms.txt')} />
+    <link rel="alternate" type="application/rss+xml" title={`${es.brand.name} — Blog`} href={withBase('/rss.xml')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta name="theme-color" content="#051329" />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -59,6 +152,10 @@ const structuredData = jsonLd ?? defaultJsonLd;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1000" />
+    <meta property="og:image:height" content="750" />
+    <meta property="og:image:alt" content="Amanecer sobre la Costa Brava — TAG Invers" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

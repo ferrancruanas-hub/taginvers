@@ -21,18 +21,24 @@ const dateFormatter = new Intl.DateTimeFormat('es-ES', {
   day: 'numeric',
 });
 
+const homeUrl = toAbsoluteUrl('/', Astro.site);
+const articleUrl = toAbsoluteUrl(`/blog/${post.id}/`, Astro.site);
+
 const articleJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Article',
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
   inLanguage: 'es-ES',
-  publisher: {
-    '@type': 'Organization',
-    name: es.brand.name,
-    url: toAbsoluteUrl('/', Astro.site),
+  articleSection: post.data.category,
+  image: toAbsoluteUrl('/images/costa-brava-amanecer.jpg', Astro.site),
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${articleUrl}#webpage`,
   },
+  author: { '@id': `${homeUrl}#organization` },
+  publisher: { '@id': `${homeUrl}#organization` },
+  citation: post.data.sources.map((src) => src.url),
 };
 ---
 
@@ -40,6 +46,11 @@ const articleJsonLd = {
   title={post.data.title}
   description={post.data.description}
   ogType="article"
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: post.data.title, path: `/blog/${post.id}/` },
+  ]}
   jsonLd={articleJsonLd}
 >
   <article>
