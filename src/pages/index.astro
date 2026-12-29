@@ -15,7 +15,7 @@ const portfolioItems = (await getCollection('portfolio'))
   description="Intermediación y asesoramiento confidencial en compraventa de hoteles, propiedades de lujo y negocios únicos en Cataluña y la Costa Brava."
 >
   <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-gold/25 bg-navy text-limestone">
+  <section class="relative min-h-[76vh] flex items-center overflow-hidden border-b border-gold/30 bg-navy text-limestone">
     <img
       src={withBase('/images/costa-brava-amanecer.jpg')}
       alt="Amanecer sobre la costa mediterránea y acantilados de la Costa Brava"
@@ -24,50 +24,71 @@ const portfolioItems = (await getCollection('portfolio'))
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+      class="absolute inset-0 h-full w-full object-cover object-[65%_45%] sm:object-center"
     />
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/88 to-navy/55"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/72 to-navy/30 sm:via-navy/62 sm:to-navy/15"
       aria-hidden="true"
     ></div>
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/40"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/25"
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
+    <div class="relative mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
       <div class="max-w-3xl">
-        <div class="flex items-center gap-4">
-          <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
-          <p class="eyebrow text-gold">
-            Cataluña y Costa Brava
-          </p>
+        <!-- Prominent Hero Brand Lockup -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <img
+            src={withBase('/images/logo-symbol.png')}
+            alt=""
+            width="362"
+            height="240"
+            class="h-14 w-auto shrink-0 object-contain drop-shadow-[0_4px_16px_rgba(2,19,46,0.65)] sm:h-16 lg:h-[72px]"
+          />
+          <span class="h-10 w-px bg-gold/45 sm:h-12" aria-hidden="true"></span>
+          <div class="flex flex-col gap-2">
+            <img
+              src={withBase('/images/logo-wordmark.png')}
+              alt="TAG Invers"
+              width="836"
+              height="101"
+              class="h-6 w-auto shrink-0 object-contain drop-shadow-[0_2px_12px_rgba(2,19,46,0.75)] sm:h-8 lg:h-9"
+            />
+            <p class="eyebrow text-gold-light/90">
+              Cataluña y Costa Brava
+            </p>
+          </div>
         </div>
 
-        <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl lg:text-6xl">
+        <div class="hairline-gold-left mt-7 w-28" aria-hidden="true"></div>
+
+        <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory drop-shadow-[0_2px_16px_rgba(2,19,46,0.45)] sm:text-5xl lg:text-[3.5rem]">
           Intermediación confidencial de hoteles, propiedades singulares y negocios únicos.
         </h1>
 
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-limestone/80 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-limestone/90 sm:text-lg">
           Conectamos de forma directa y discreta a propietarios con inversores cualificados, fuera de los circuitos públicos habituales.
         </p>
 
-        <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a href={withBase('/cartera')} class="btn-gold px-8 py-4">
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a href={withBase('/cartera')} class="btn-gold px-8 py-4 shadow-lg shadow-navy/30">
             {es.cta.invest}
           </a>
           <a
             href={withBase('/vender')}
-            class="inline-flex items-center justify-center border border-limestone/40 bg-navy/40 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-xs transition-all hover:border-gold hover:text-gold-light"
+            class="inline-flex items-center justify-center border border-ivory/60 bg-navy/55 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-sm transition-all hover:border-gold hover:bg-navy/75 hover:text-gold-light"
           >
             {es.cta.sell}
           </a>
         </div>
       </div>
 
-      <p class="mt-16 text-[11px] uppercase tracking-[0.18em] text-limestone/55 lg:mt-20">
-        Costa Brava — Imagen de ambiente regional
-      </p>
+      <div class="mt-14 flex items-center justify-end lg:mt-16">
+        <p class="border border-limestone/20 bg-navy/55 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-limestone/80 backdrop-blur-sm">
+          Costa Brava — Imagen de ambiente regional
+        </p>
+      </div>
     </div>
   </section>
 
@@ -217,10 +238,10 @@ const portfolioItems = (await getCollection('portfolio'))
       height="3000"
       loading="lazy"
       decoding="async"
-      class="absolute inset-0 h-full w-full object-cover object-center opacity-15"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-40"
     />
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/85"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/82 to-navy/55"
       aria-hidden="true"
     ></div>
 
