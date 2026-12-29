@@ -11,20 +11,26 @@ const year = new Date().getFullYear();
       <div class="md:col-span-2">
         <a
           href={withBase('/')}
-          class="group inline-flex items-center gap-3.5 no-underline"
+          class="group inline-flex items-center gap-4 no-underline"
           aria-label="TAG Invers - Inicio"
         >
           <img
-            src={withBase('/images/logo-tag-invers.png')}
+            src={withBase('/images/logo-symbol.png')}
             alt=""
-            width="56"
-            height="56"
+            width="362"
+            height="240"
             loading="lazy"
-            class="h-14 w-14 shrink-0 object-contain"
+            class="h-11 w-auto shrink-0 object-contain"
           />
-          <span class="font-serif text-2xl font-medium uppercase tracking-[0.2em] text-limestone transition-colors group-hover:text-gold-light">
-            TAG <span class="text-gold">INVERS</span>
-          </span>
+          <span class="h-7 w-px bg-gold/35" aria-hidden="true"></span>
+          <img
+            src={withBase('/images/logo-wordmark.png')}
+            alt="TAG Invers"
+            width="836"
+            height="101"
+            loading="lazy"
+            class="h-5 w-auto shrink-0 object-contain transition-opacity duration-300 group-hover:opacity-90"
+          />
         </a>
         <p class="mt-5 max-w-md text-sm leading-relaxed text-limestone/75">
           {es.footer.description}

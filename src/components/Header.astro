@@ -13,23 +13,28 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-gold/20 bg-navy/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b border-gold/25 bg-navy/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
     <a
       href={withBase('/')}
-      class="group flex items-center gap-3 text-limestone no-underline"
+      class="group flex items-center gap-3.5 no-underline"
       aria-label="TAG Invers - Inicio"
     >
       <img
-        src={withBase('/images/logo-tag-invers.png')}
+        src={withBase('/images/logo-symbol.png')}
         alt=""
-        width="44"
-        height="44"
-        class="h-10 w-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-11"
+        width="362"
+        height="240"
+        class="h-9 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
       />
-      <span class="font-serif text-lg font-medium uppercase tracking-[0.2em] text-limestone transition-colors group-hover:text-gold-light sm:text-xl">
-        TAG <span class="text-gold">INVERS</span>
-      </span>
+      <span class="h-6 w-px bg-gold/35" aria-hidden="true"></span>
+      <img
+        src={withBase('/images/logo-wordmark.png')}
+        alt="TAG Invers"
+        width="836"
+        height="101"
+        class="h-4 w-auto shrink-0 object-contain transition-opacity duration-300 group-hover:opacity-90 sm:h-[18px]"
+      />
     </a>
 
     <!-- Desktop Navigation -->
