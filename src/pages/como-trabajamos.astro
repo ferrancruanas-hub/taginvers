@@ -36,50 +36,52 @@ const steps = [
   title="Cómo trabajamos"
   description="Proceso paso a paso en TAG Invers: desde el primer contacto y la firma del acuerdo de confidencialidad hasta la due diligence y el cierre."
 >
-  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-        Metodología
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+  <section class="border-b border-gold/25 bg-navy py-20 text-limestone sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <span class="h-px w-8 bg-gold" aria-hidden="true"></span>
+        <p class="eyebrow text-gold">Metodología</p>
+      </div>
+      <h1 class="mt-4 font-serif text-4xl font-medium text-ivory sm:text-5xl">
         Cómo trabajamos
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-limestone/80 sm:text-lg">
         Un protocolo claro y secuencial diseñado para proteger la confidencialidad del propietario y ofrecer seguridad jurídica y documental al inversor.
       </p>
     </div>
   </section>
 
-  <section class="bg-ivory py-16">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <ol class="space-y-8">
+  <section class="bg-ivory py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <ol class="relative space-y-6 before:absolute before:bottom-6 before:left-6 before:top-6 before:hidden before:w-px before:bg-gold/30 sm:before:block">
         {
           steps.map((step) => (
-            <li class="flex flex-col gap-4 border-b border-border-warm pb-8 last:border-b-0 sm:flex-row sm:gap-8">
-              <span class="font-mono text-lg font-semibold text-bronze">{step.num}</span>
+            <li class="surface-elevated relative flex flex-col gap-5 p-7 sm:flex-row sm:items-start sm:gap-8 sm:p-8">
+              <div class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center border border-gold/60 bg-navy font-serif text-lg font-medium text-gold-light">
+                {step.num}
+              </div>
               <div>
-                <h2 class="font-serif text-2xl font-medium text-slate-deep">{step.title}</h2>
-                <p class="mt-2 text-sm leading-relaxed text-slate-muted sm:text-base">{step.body}</p>
+                <h2 class="font-serif text-2xl font-medium text-navy">{step.title}</h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-muted sm:text-base">{step.body}</p>
               </div>
             </li>
           ))
         }
       </ol>
 
-      <div class="mt-12 border border-border-warm bg-limestone p-8 text-center">
-        <h2 class="font-serif text-2xl font-medium text-slate-deep">
+      <div class="mt-16 border border-gold/30 bg-navy p-10 text-center text-limestone sm:p-12">
+        <p class="eyebrow text-gold">Primer paso</p>
+        <h2 class="mt-3 font-serif text-3xl font-medium text-ivory">
           ¿Quiere iniciar una conversación?
         </h2>
+        <div class="hairline-gold mx-auto my-5 w-24" aria-hidden="true"></div>
         <div class="mt-6 flex flex-wrap justify-center gap-4">
-          <a
-            href={withBase('/contacto?perfil=inversor')}
-            class="border border-slate-deep bg-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
-          >
+          <a href={withBase('/contacto?perfil=inversor')} class="btn-gold px-7 py-3.5">
             {es.cta.invest}
           </a>
           <a
             href={withBase('/contacto?perfil=propietario')}
-            class="border border-slate-deep px-6 py-3 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors hover:bg-slate-deep hover:text-limestone"
+            class="inline-flex items-center justify-center border border-limestone/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition-colors hover:border-gold hover:text-gold-light"
           >
             {es.cta.sell}
           </a>

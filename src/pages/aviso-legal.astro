@@ -1,21 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { imageSources } from '../data/imageSources';
 ---
 
 <BaseLayout
   title="Aviso legal"
-  description="Aviso legal y condiciones de uso del sitio web de TAG Invers conforme a la LSSI-CE."
+  description="Aviso legal, condiciones de uso y créditos fotográficos del sitio web de TAG Invers conforme a la LSSI-CE."
 >
+  <section class="border-b border-gold/25 bg-navy py-16 text-limestone sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <span class="h-px w-8 bg-gold" aria-hidden="true"></span>
+        <p class="eyebrow text-gold">Información legal</p>
+      </div>
+      <h1 class="mt-4 font-serif text-4xl font-medium text-ivory sm:text-5xl">Aviso legal</h1>
+    </div>
+  </section>
+
   <section class="bg-limestone py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <h1 class="font-serif text-4xl font-medium text-slate-deep">Aviso legal</h1>
-
-      <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-muted">
+      <div class="space-y-6 text-sm leading-relaxed text-slate-muted">
         <p>
           En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los datos identificativos del titular del sitio web:
         </p>
 
-        <ul class="space-y-2 border border-border-warm bg-ivory p-6 text-slate-deep">
+        <ul class="surface-elevated space-y-2.5 p-7 text-navy">
           <li><strong>Denominación / Titular:</strong> [PENDING]</li>
           <li><strong>NIF / CIF:</strong> [PENDING]</li>
           <li><strong>Domicilio social:</strong> [PENDING]</li>
@@ -24,15 +33,54 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <li><strong>Correo electrónico de contacto:</strong> [PENDING]</li>
         </ul>
 
-        <h2 class="pt-4 font-serif text-2xl font-medium text-slate-deep">Objeto y carácter informativo</h2>
+        <h2 class="pt-4 font-serif text-2xl font-medium text-navy">Objeto y carácter informativo</h2>
         <p>
           El presente sitio web tiene carácter meramente informativo. La información sobre oportunidades de inversión recogida en la sección Cartera es anónima, orientativa y no constituye oferta contractual vinculante.
         </p>
 
-        <h2 class="pt-4 font-serif text-2xl font-medium text-slate-deep">Propiedad intelectual</h2>
+        <h2 class="pt-4 font-serif text-2xl font-medium text-navy">Propiedad intelectual</h2>
         <p>
           Los textos, diseño, estructura y elementos gráficos del sitio web pertenecen a TAG Invers o a sus respectivos titulares y no pueden reproducirse sin autorización previa.
         </p>
+
+        <div id="creditos-fotograficos" class="border-t border-border-warm pt-8">
+          <h2 class="font-serif text-2xl font-medium text-navy">Créditos fotográficos</h2>
+          <p class="mt-2">
+            Las fotografías de paisaje y arquitectura mostradas en este sitio tienen exclusivamente carácter de ambientación regional (Cataluña y Costa Brava) y <strong>no representan en ningún caso activos concretos en cartera</strong>.
+          </p>
+
+          <ul class="mt-5 space-y-3">
+            {
+              imageSources.map((img) => (
+                <li class="border border-border-warm bg-ivory p-4 text-xs leading-relaxed">
+                  <p class="font-medium text-navy">{img.alt}</p>
+                  <p class="mt-1 text-slate-muted">{img.caption}</p>
+                  <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-muted">
+                    <span>
+                      Fuente:{' '}
+                      {img.sourceUrl && img.sourceUrl !== '#' ? (
+                        <a
+                          href={img.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-medium text-navy underline decoration-gold underline-offset-4 hover:text-gold-dark"
+                        >
+                          {img.sourceName}
+                        </a>
+                      ) : (
+                        <span class="font-medium text-navy">{img.sourceName}</span>
+                      )}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>Licencia: {img.licence}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="font-mono text-[11px]">{img.path}</span>
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>

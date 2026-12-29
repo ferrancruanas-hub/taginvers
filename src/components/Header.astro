@@ -13,15 +13,22 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-border-warm bg-limestone/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b border-gold/20 bg-navy/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
     <a
       href={withBase('/')}
-      class="group flex items-baseline gap-2.5 text-slate-deep no-underline"
+      class="group flex items-center gap-3 text-limestone no-underline"
       aria-label="TAG Invers - Inicio"
     >
-      <span class="font-serif text-2xl font-semibold tracking-wide text-slate-deep">
-        TAG <span class="text-bronze">INVERS</span>
+      <img
+        src={withBase('/images/logo-tag-invers.png')}
+        alt=""
+        width="44"
+        height="44"
+        class="h-10 w-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-11"
+      />
+      <span class="font-serif text-lg font-medium uppercase tracking-[0.2em] text-limestone transition-colors group-hover:text-gold-light sm:text-xl">
+        TAG <span class="text-gold">INVERS</span>
       </span>
     </a>
 
@@ -34,17 +41,17 @@ function isActive(href: string): boolean {
           return isContact ? (
             <a
               href={withBase(item.href)}
-              class="border border-slate-deep bg-slate-deep px-4 py-2 text-xs font-medium uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
+              class="border border-gold/75 bg-navy-light px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light transition-all duration-200 hover:border-gold hover:bg-gold hover:text-navy"
             >
               {item.label}
             </a>
           ) : (
             <a
               href={withBase(item.href)}
-              class={`text-sm transition-colors ${
+              class={`text-[13px] tracking-wide transition-colors duration-200 ${
                 active
-                  ? 'font-medium text-bronze-dark underline decoration-bronze underline-offset-8'
-                  : 'text-slate-muted hover:text-slate-deep'
+                  ? 'font-medium text-gold underline decoration-gold/80 underline-offset-8'
+                  : 'text-limestone/80 hover:text-gold-light'
               }`}
               aria-current={active ? 'page' : undefined}
             >
@@ -59,7 +66,7 @@ function isActive(href: string): boolean {
     <button
       id="mobile-menu-toggle"
       type="button"
-      class="inline-flex items-center justify-center border border-border-warm bg-ivory p-2 text-slate-deep lg:hidden"
+      class="inline-flex items-center justify-center border border-gold/30 bg-navy-light p-2 text-gold-light transition-colors hover:border-gold lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Abrir menú de navegación"
@@ -71,7 +78,7 @@ function isActive(href: string): boolean {
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="hidden border-t border-border-warm bg-ivory lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-gold/20 bg-navy-light lg:hidden">
     <nav class="mx-auto flex max-w-6xl flex-col px-4 py-4 sm:px-6" aria-label="Navegación móvil">
       {
         es.nav.map((item) => {
@@ -79,8 +86,8 @@ function isActive(href: string): boolean {
           return (
             <a
               href={withBase(item.href)}
-              class={`border-b border-border-warm/60 py-3 text-sm last:border-b-0 ${
-                active ? 'font-semibold text-bronze-dark' : 'text-slate-deep'
+              class={`border-b border-navy-muted py-3.5 text-sm tracking-wide transition-colors last:border-b-0 ${
+                active ? 'font-semibold text-gold' : 'text-limestone/85 hover:text-gold-light'
               }`}
               aria-current={active ? 'page' : undefined}
             >

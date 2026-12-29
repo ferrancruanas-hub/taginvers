@@ -15,53 +15,129 @@ const portfolioItems = (await getCollection('portfolio'))
   description="Intermediación y asesoramiento confidencial en compraventa de hoteles, propiedades de lujo y negocios únicos en Cataluña y la Costa Brava."
 >
   <!-- Hero -->
-  <section class="border-b border-border-warm bg-limestone py-20 sm:py-28">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden border-b border-gold/25 bg-navy text-limestone">
+    <img
+      src={withBase('/images/costa-brava-amanecer.jpg')}
+      alt="Amanecer sobre la costa mediterránea y acantilados de la Costa Brava"
+      width="1000"
+      height="750"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/88 to-navy/55"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/40"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
       <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-          Cataluña y Costa Brava
-        </p>
-        <h1 class="mt-4 font-serif text-4xl font-medium leading-[1.12] text-slate-deep sm:text-5xl lg:text-6xl">
+        <div class="flex items-center gap-4">
+          <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
+          <p class="eyebrow text-gold">
+            Cataluña y Costa Brava
+          </p>
+        </div>
+
+        <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl lg:text-6xl">
           Intermediación confidencial de hoteles, propiedades singulares y negocios únicos.
         </h1>
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-muted sm:text-lg">
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-limestone/80 sm:text-lg">
           Conectamos de forma directa y discreta a propietarios con inversores cualificados, fuera de los circuitos públicos habituales.
         </p>
 
         <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a
-            href={withBase('/cartera')}
-            class="inline-flex items-center justify-center border border-slate-deep bg-slate-deep px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze"
-          >
+          <a href={withBase('/cartera')} class="btn-gold px-8 py-4">
             {es.cta.invest}
           </a>
           <a
             href={withBase('/vender')}
-            class="inline-flex items-center justify-center border border-slate-deep bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors hover:bg-slate-deep hover:text-limestone"
+            class="inline-flex items-center justify-center border border-limestone/40 bg-navy/40 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-xs transition-all hover:border-gold hover:text-gold-light"
           >
             {es.cta.sell}
           </a>
         </div>
       </div>
+
+      <p class="mt-16 text-[11px] uppercase tracking-[0.18em] text-limestone/55 lg:mt-20">
+        Costa Brava — Imagen de ambiente regional
+      </p>
+    </div>
+  </section>
+
+  <!-- Regional Context & Editorial Intro -->
+  <section class="border-b border-border-warm bg-ivory py-20 sm:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
+      <div class="lg:col-span-6">
+        <p class="eyebrow text-gold-dark">Arraigo territorial</p>
+        <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+        <h2 class="mt-5 font-serif text-3xl font-medium leading-tight text-navy sm:text-4xl">
+          Presencia selectiva en un entorno de valor irrepetible.
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-slate-muted sm:text-base">
+          Trabajamos operaciones fuera de mercado en el litoral de la Costa Brava, el Empordà, Girona y Barcelona. Cada mandato se gestiona con un conocimiento cercano del territorio, respeto absoluto a la propiedad y rigor documental.
+        </p>
+        <div class="mt-8 grid grid-cols-2 gap-6 border-t border-border-warm pt-6">
+          <div>
+            <p class="font-serif text-2xl font-medium text-navy">100%</p>
+            <p class="mt-1 text-xs uppercase tracking-[0.14em] text-slate-muted">Mandatos confidenciales</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-medium text-navy">NDA</p>
+            <p class="mt-1 text-xs uppercase tracking-[0.14em] text-slate-muted">Antes de revelar datos</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-6">
+        <div class="overflow-hidden border border-border-warm bg-limestone p-2 shadow-sm">
+          <img
+            src={withBase('/images/cala-pedrosa.jpg')}
+            alt="Cala virgen de aguas turquesas rodeada de pinos mediterráneos"
+            width="1280"
+            height="960"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+          />
+        </div>
+        <figcaption class="mt-3 text-xs tracking-wide text-slate-muted">
+          Costa Brava — Imagen de ambiente regional. No representa ningún activo concreto en cartera.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- Asset Types -->
-  <section class="border-b border-border-warm bg-ivory py-16 sm:py-20">
+  <section class="border-b border-border-warm bg-limestone py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-          Activos bajo mandato
-        </p>
-        <h2 class="mt-2 font-serif text-3xl font-medium text-slate-deep sm:text-4xl">
-          Especialización en tres categorías patrimoniales
-        </h2>
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-gold-dark">Activos bajo mandato</p>
+          <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+          <h2 class="mt-4 font-serif text-3xl font-medium text-navy sm:text-4xl">
+            Especialización en tres categorías patrimoniales
+          </h2>
+        </div>
+        <a
+          href={withBase('/que-hacemos')}
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-8 transition-colors hover:text-gold-dark"
+        >
+          Conocer nuestros servicios →
+        </a>
       </div>
 
       <div class="mt-12 grid gap-8 md:grid-cols-3">
-        <div class="border border-border-warm bg-limestone/50 p-7">
-          <span class="font-mono text-xs text-bronze">01</span>
-          <h3 class="mt-3 font-serif text-2xl font-medium text-slate-deep">
+        <div class="surface-elevated relative overflow-hidden p-8">
+          <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
+          <span class="font-serif text-lg text-gold-dark">01</span>
+          <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
             Hoteles y activos turísticos
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
@@ -69,9 +145,10 @@ const portfolioItems = (await getCollection('portfolio'))
           </p>
         </div>
 
-        <div class="border border-border-warm bg-limestone/50 p-7">
-          <span class="font-mono text-xs text-bronze">02</span>
-          <h3 class="mt-3 font-serif text-2xl font-medium text-slate-deep">
+        <div class="surface-elevated relative overflow-hidden p-8">
+          <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
+          <span class="font-serif text-lg text-gold-dark">02</span>
+          <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
             Propiedades de lujo y singulares
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
@@ -79,9 +156,10 @@ const portfolioItems = (await getCollection('portfolio'))
           </p>
         </div>
 
-        <div class="border border-border-warm bg-limestone/50 p-7">
-          <span class="font-mono text-xs text-bronze">03</span>
-          <h3 class="mt-3 font-serif text-2xl font-medium text-slate-deep">
+        <div class="surface-elevated relative overflow-hidden p-8">
+          <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
+          <span class="font-serif text-lg text-gold-dark">03</span>
+          <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
             Negocios únicos
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
@@ -89,36 +167,26 @@ const portfolioItems = (await getCollection('portfolio'))
           </p>
         </div>
       </div>
-
-      <div class="mt-10">
-        <a
-          href={withBase('/que-hacemos')}
-          class="text-sm font-medium text-slate-deep underline decoration-bronze underline-offset-8 transition-colors hover:text-bronze-dark"
-        >
-          Conocer nuestros servicios en detalle →
-        </a>
-      </div>
     </div>
   </section>
 
   <!-- Featured Confidential Portfolio -->
-  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
+  <section class="border-b border-border-warm bg-ivory py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-            Cartera seleccionada
-          </p>
-          <h2 class="mt-2 font-serif text-3xl font-medium text-slate-deep sm:text-4xl">
+          <p class="eyebrow text-gold-dark">Cartera seleccionada</p>
+          <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+          <h2 class="mt-4 font-serif text-3xl font-medium text-navy sm:text-4xl">
             Oportunidades confidenciales
           </h2>
-          <p class="mt-2 max-w-xl text-sm text-slate-muted">
-            Por discreción, cada activo se identifica únicamente mediante referencia, tipología, zona general y rango orientativo.
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-muted">
+            Por discreción, cada activo se identifica únicamente mediante referencia, tipología, zona general y rango orientativo, sin imágenes públicas.
           </p>
         </div>
         <a
           href={withBase('/cartera')}
-          class="text-xs font-semibold uppercase tracking-widest text-slate-deep underline decoration-bronze underline-offset-8 hover:text-bronze-dark"
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-8 transition-colors hover:text-gold-dark"
         >
           {es.cta.viewPortfolio} →
         </a>
@@ -141,41 +209,56 @@ const portfolioItems = (await getCollection('portfolio'))
   </section>
 
   <!-- Discretion & Approach -->
-  <section class="bg-slate-deep py-16 text-limestone sm:py-20">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-          Confidencialidad y criterio
-        </p>
-        <h2 class="mt-3 font-serif text-3xl font-medium sm:text-4xl">
+  <section class="relative overflow-hidden bg-navy py-20 text-limestone sm:py-24">
+    <img
+      src={withBase('/images/castillo-peratallada.jpg')}
+      alt="Castillo y arquitectura medieval de piedra en Peratallada, Baix Empordà"
+      width="4000"
+      height="3000"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-15"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/85"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-gold">Confidencialidad y criterio</p>
+        <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+        <h2 class="mt-4 font-serif text-3xl font-medium text-ivory sm:text-4xl">
           Un proceso ordenado, sin exposición pública.
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-limestone/80 sm:text-base">
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-limestone/80 sm:text-base">
           Trabajamos únicamente bajo mandato claro y confidencialidad estricta. Verificamos cada perfil inversor antes de compartir cualquier dossier informativo o concertar una visita.
         </p>
         <p class="mt-4 text-xs text-limestone/60">
           Trayectoria y cifras clave de operaciones: [PENDING]
         </p>
+        <p class="mt-8 text-[11px] uppercase tracking-[0.16em] text-limestone/45">
+          Empordà — Imagen de ambiente regional
+        </p>
       </div>
-      <div class="flex flex-col gap-4 border border-limestone/15 bg-limestone/5 p-8">
-        <h3 class="font-serif text-2xl font-medium text-limestone">
+
+      <div class="border border-gold/30 bg-navy-light/85 p-8 backdrop-blur-xs lg:col-span-5">
+        <h3 class="font-serif text-2xl font-medium text-ivory">
           ¿Busca invertir o desinvertir con discreción?
         </h3>
+        <div class="hairline-gold-left my-4 w-16" aria-hidden="true"></div>
         <p class="text-sm leading-relaxed text-limestone/75">
           Cuéntenos su objetivo de forma confidencial. Le responderemos directamente para valorar encaje y próximos pasos.
         </p>
-        <div class="mt-2 flex flex-wrap gap-4">
-          <a
-            href={withBase('/como-trabajamos')}
-            class="border border-limestone/40 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:text-bronze"
-          >
-            Cómo trabajamos
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={withBase('/contacto')} class="btn-gold px-6 py-3">
+            {es.cta.contact}
           </a>
           <a
-            href={withBase('/contacto')}
-            class="border border-bronze bg-bronze px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-limestone transition-colors hover:bg-bronze-dark"
+            href={withBase('/como-trabajamos')}
+            class="inline-flex items-center justify-center border border-limestone/35 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-limestone transition-colors hover:border-gold hover:text-gold-light"
           >
-            {es.cta.contact}
+            Cómo trabajamos
           </a>
         </div>
       </div>

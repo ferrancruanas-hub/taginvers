@@ -11,44 +11,47 @@ const FORM_ENDPOINT = '[PENDING]';
   title="Contacto"
   description="Contacto confidencial con TAG Invers para inversores y propietarios de activos singulares en Cataluña y la Costa Brava."
 >
-  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-        Primer contacto
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+  <section class="border-b border-gold/25 bg-navy py-20 text-limestone sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <span class="h-px w-8 bg-gold" aria-hidden="true"></span>
+        <p class="eyebrow text-gold">Primer contacto</p>
+      </div>
+      <h1 class="mt-4 font-serif text-4xl font-medium text-ivory sm:text-5xl">
         Contacto confidencial
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-muted">
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-limestone/80 sm:text-lg">
         Indique si nos escribe como inversor o como propietario y nos pondremos en contacto con usted directamente.
       </p>
     </div>
   </section>
 
-  <section class="bg-ivory py-14 sm:py-16">
+  <section class="bg-limestone py-16 sm:py-20">
     <div class="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
       <!-- Form -->
       <div class="lg:col-span-2">
-        <div class="mb-6 border-l-2 border-bronze bg-limestone p-4 text-xs leading-relaxed text-slate-muted">
+        <div class="mb-6 border-l-2 border-gold bg-ivory p-4 text-xs leading-relaxed text-slate-muted shadow-xs">
           {es.contact.confidentialityWarning}
         </div>
 
         <form
           id="contact-form"
           data-endpoint={FORM_ENDPOINT}
-          class="space-y-6 border border-border-warm bg-limestone/40 p-6 sm:p-8"
+          class="surface-elevated relative space-y-6 overflow-hidden p-7 sm:p-9"
           novalidate
         >
+          <span class="absolute inset-x-0 top-0 h-0.5 bg-gold/70" aria-hidden="true"></span>
+
           <!-- Honeypot anti-spam -->
           <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <!-- Profile Selector -->
           <fieldset>
-            <legend class="text-xs font-semibold uppercase tracking-wider text-slate-deep">
+            <legend class="text-xs font-semibold uppercase tracking-[0.16em] text-navy">
               Perfil *
             </legend>
             <div class="mt-2.5 grid grid-cols-2 gap-3">
-              <label class="profile-option flex cursor-pointer items-center justify-center border border-slate-deep bg-slate-deep px-4 py-3 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors">
+              <label class="profile-option flex cursor-pointer items-center justify-center border border-navy bg-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-limestone transition-colors">
                 <input
                   type="radio"
                   name="perfil"
@@ -58,7 +61,7 @@ const FORM_ENDPOINT = '[PENDING]';
                 />
                 <span>Soy inversor</span>
               </label>
-              <label class="profile-option flex cursor-pointer items-center justify-center border border-border-warm bg-ivory px-4 py-3 text-xs font-semibold uppercase tracking-widest text-slate-deep transition-colors">
+              <label class="profile-option flex cursor-pointer items-center justify-center border border-border-warm bg-limestone/60 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-navy transition-colors">
                 <input
                   type="radio"
                   name="perfil"
@@ -72,7 +75,7 @@ const FORM_ENDPOINT = '[PENDING]';
 
           <!-- Investor-specific field -->
           <div id="field-referencia">
-            <label for="referencia" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+            <label for="referencia" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
               Referencia de oportunidad (opcional)
             </label>
             <input
@@ -80,20 +83,20 @@ const FORM_ENDPOINT = '[PENDING]';
               name="referencia"
               type="text"
               placeholder="Ej. TI-01"
-              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
             />
           </div>
 
           <!-- Owner-specific fields -->
           <div id="fields-propietario" class="hidden grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="tipo_activo" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              <label for="tipo_activo" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
                 Tipología general (opcional)
               </label>
               <select
                 id="tipo_activo"
                 name="tipo_activo"
-                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+                class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
               >
                 <option value="">Seleccionar...</option>
                 <option value="Hotel / Activo turístico">Hotel / Activo turístico</option>
@@ -102,13 +105,13 @@ const FORM_ENDPOINT = '[PENDING]';
               </select>
             </div>
             <div>
-              <label for="zona_general" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              <label for="zona_general" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
                 Zona general (opcional)
               </label>
               <select
                 id="zona_general"
                 name="zona_general"
-                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+                class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
               >
                 <option value="">Seleccionar...</option>
                 <option value="Costa Brava">Costa Brava</option>
@@ -120,7 +123,7 @@ const FORM_ENDPOINT = '[PENDING]';
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div>
-              <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              <label for="nombre" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
                 Nombre y apellidos *
               </label>
               <input
@@ -129,12 +132,12 @@ const FORM_ENDPOINT = '[PENDING]';
                 type="text"
                 required
                 autocomplete="name"
-                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+                class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
               />
             </div>
 
             <div>
-              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+              <label for="email" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
                 Correo electrónico *
               </label>
               <input
@@ -143,13 +146,13 @@ const FORM_ENDPOINT = '[PENDING]';
                 type="email"
                 required
                 autocomplete="email"
-                class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+                class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
               />
             </div>
           </div>
 
           <div>
-            <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+            <label for="telefono" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
               Teléfono (opcional)
             </label>
             <input
@@ -157,12 +160,12 @@ const FORM_ENDPOINT = '[PENDING]';
               name="telefono"
               type="tel"
               autocomplete="tel"
-              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
             />
           </div>
 
           <div>
-            <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-slate-deep">
+            <label for="mensaje" class="block text-xs font-semibold uppercase tracking-[0.14em] text-navy">
               Mensaje *
             </label>
             <textarea
@@ -171,7 +174,7 @@ const FORM_ENDPOINT = '[PENDING]';
               rows="4"
               required
               placeholder="Indique brevemente su interés o disponibilidad para una llamada inicial (sin datos sensibles)."
-              class="mt-1.5 w-full border border-border-warm bg-ivory px-3.5 py-2.5 text-sm text-slate-deep"
+              class="mt-1.5 w-full border border-border-warm bg-limestone/50 px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-ivory"
             ></textarea>
           </div>
 
@@ -181,11 +184,11 @@ const FORM_ENDPOINT = '[PENDING]';
               name="rgpd"
               type="checkbox"
               required
-              class="mt-1 h-4 w-4 accent-slate-deep"
+              class="mt-1 h-4 w-4 accent-navy"
             />
             <label for="rgpd" class="text-xs leading-relaxed text-slate-muted">
               He leído y acepto la{' '}
-              <a href={withBase('/politica-de-privacidad')} class="text-slate-deep underline underline-offset-4">
+              <a href={withBase('/politica-de-privacidad')} class="text-navy underline decoration-gold underline-offset-4 hover:text-gold-dark">
                 Política de privacidad
               </a>{' '}
               para el tratamiento de mis datos con el fin de atender esta consulta. *
@@ -197,7 +200,7 @@ const FORM_ENDPOINT = '[PENDING]';
           <button
             id="submit-btn"
             type="submit"
-            class="w-full border border-slate-deep bg-slate-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-limestone transition-colors hover:border-bronze hover:bg-bronze disabled:opacity-50 sm:w-auto"
+            class="btn-navy w-full px-8 py-3.5 disabled:opacity-50 sm:w-auto"
           >
             Enviar consulta confidencial
           </button>
@@ -206,26 +209,28 @@ const FORM_ENDPOINT = '[PENDING]';
 
       <!-- Direct Contact Info -->
       <aside class="space-y-6">
-        <div class="border border-border-warm bg-limestone/40 p-6">
-          <h2 class="font-serif text-2xl font-medium text-slate-deep">
+        <div class="border border-gold/30 bg-navy p-7 text-limestone">
+          <p class="eyebrow text-gold">Interlocución directa</p>
+          <h2 class="mt-2 font-serif text-2xl font-medium text-ivory">
             Contacto directo
           </h2>
-          <dl class="mt-4 space-y-3 text-sm">
+          <div class="hairline-gold-left my-4 w-16" aria-hidden="true"></div>
+          <dl class="space-y-4 text-sm">
             <div>
-              <dt class="text-xs uppercase tracking-wider text-slate-muted">Correo</dt>
-              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Correo</dt>
+              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
             </div>
             <div>
-              <dt class="text-xs uppercase tracking-wider text-slate-muted">Teléfono</dt>
-              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Teléfono</dt>
+              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
             </div>
             <div>
-              <dt class="text-xs uppercase tracking-wider text-slate-muted">Ámbito</dt>
-              <dd class="mt-0.5 font-medium text-slate-deep">Cataluña y Costa Brava</dd>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Ámbito</dt>
+              <dd class="mt-0.5 font-medium text-ivory">Cataluña y Costa Brava</dd>
             </div>
             <div>
-              <dt class="text-xs uppercase tracking-wider text-slate-muted">Oficina</dt>
-              <dd class="mt-0.5 font-medium text-slate-deep">[PENDING]</dd>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Oficina</dt>
+              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
             </div>
           </dl>
         </div>
@@ -255,11 +260,11 @@ const FORM_ENDPOINT = '[PENDING]';
       const label = radio.closest('.profile-option');
       if (!label) return;
       const active = radio.checked;
-      label.classList.toggle('bg-slate-deep', active);
+      label.classList.toggle('bg-navy', active);
       label.classList.toggle('text-limestone', active);
-      label.classList.toggle('border-slate-deep', active);
-      label.classList.toggle('bg-ivory', !active);
-      label.classList.toggle('text-slate-deep', !active);
+      label.classList.toggle('border-navy', active);
+      label.classList.toggle('bg-limestone/60', !active);
+      label.classList.toggle('text-navy', !active);
       label.classList.toggle('border-border-warm', !active);
     });
   }
@@ -286,7 +291,7 @@ const FORM_ENDPOINT = '[PENDING]';
     if (type === 'success') {
       feedback.classList.add('border-emerald-800/30', 'bg-emerald-950/5', 'text-emerald-900');
     } else if (type === 'warning') {
-      feedback.classList.add('border-bronze/50', 'bg-bronze/10', 'text-slate-deep');
+      feedback.classList.add('border-gold/60', 'bg-gold/10', 'text-navy');
     } else {
       feedback.classList.add('border-red-800/30', 'bg-red-950/5', 'text-red-900');
     }

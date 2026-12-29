@@ -7,58 +7,112 @@ import { withBase } from '../utils/paths';
   title="Qué hacemos"
   description="Servicios de intermediación y asesoramiento patrimonial para compradores y propietarios de hoteles, propiedades de lujo y negocios únicos en Cataluña."
 >
-  <section class="border-b border-border-warm bg-limestone py-16 sm:py-20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-        Servicios y activos
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-medium text-slate-deep sm:text-5xl">
+  <!-- Banner -->
+  <section class="relative overflow-hidden border-b border-gold/25 bg-navy py-20 text-limestone sm:py-24">
+    <img
+      src={withBase('/images/emporda-paisaje.jpg')}
+      alt="Campos de cultivo y girasoles en el paisaje abierto del Baix Empordà"
+      width="5472"
+      height="3648"
+      loading="eager"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-20"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/75"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <span class="h-px w-8 bg-gold" aria-hidden="true"></span>
+        <p class="eyebrow text-gold">Servicios y activos</p>
+      </div>
+      <h1 class="mt-4 font-serif text-4xl font-medium text-ivory sm:text-5xl">
         Qué hacemos
       </h1>
-      <p class="mt-5 text-base leading-relaxed text-slate-muted sm:text-lg">
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-limestone/80 sm:text-lg">
         En TAG Invers acompañamos operaciones de compraventa de activos singulares en Cataluña y la Costa Brava, poniendo la discreción, el análisis realista y el trato directo en el centro de cada mandato.
+      </p>
+      <p class="mt-8 text-[11px] uppercase tracking-[0.16em] text-limestone/45">
+        Baix Empordà — Imagen de ambiente regional
       </p>
     </div>
   </section>
 
-  <section class="border-b border-border-warm bg-ivory py-16">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-serif text-3xl font-medium text-slate-deep">
+  <!-- Two Sides -->
+  <section class="border-b border-border-warm bg-ivory py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-gold-dark">Asesoramiento bilateral</p>
+      <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+      <h2 class="mt-4 font-serif text-3xl font-medium text-navy sm:text-4xl">
         Cómo ayudamos a cada parte
       </h2>
 
       <div class="mt-10 grid gap-8 md:grid-cols-2">
-        <div class="border border-border-warm bg-limestone/40 p-7">
-          <h3 class="font-serif text-2xl font-medium text-slate-deep">
-            Para propietarios (Mandato de venta)
-          </h3>
-          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-muted">
-            <li>• Análisis inicial de posicionamiento y rango realista de mercado.</li>
-            <li>• Preparación de documentación ciega (*teaser*) sin revelar identidad ni ubicación exacta.</li>
-            <li>• Selección y cualificación financiera de potenciales compradores bajo NDA.</li>
-            <li>• Coordinación discreta de visitas, negociación y acompañamiento hasta notaría.</li>
-          </ul>
+        <div class="surface-elevated relative flex flex-col justify-between overflow-hidden p-8">
+          <span class="absolute inset-x-0 top-0 h-0.5 bg-gold/70" aria-hidden="true"></span>
+          <div>
+            <span class="font-serif text-sm uppercase tracking-[0.18em] text-gold-dark">Desinversión</span>
+            <h3 class="mt-2 font-serif text-2xl font-medium text-navy">
+              Para propietarios (Mandato de venta)
+            </h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-muted">
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Análisis inicial de posicionamiento y rango realista de mercado.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Preparación de documentación ciega (<em>teaser</em>) sin revelar identidad ni ubicación exacta.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Selección y cualificación financiera de potenciales compradores bajo NDA.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Coordinación discreta de visitas, negociación y acompañamiento hasta notaría.</span>
+              </li>
+            </ul>
+          </div>
           <a
             href={withBase('/vender')}
-            class="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-bronze-dark underline underline-offset-4"
+            class="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-8 transition-colors hover:text-gold-dark"
           >
             Información para propietarios →
           </a>
         </div>
 
-        <div class="border border-border-warm bg-limestone/40 p-7">
-          <h3 class="font-serif text-2xl font-medium text-slate-deep">
-            Para inversores (Búsqueda y adquisición)
-          </h3>
-          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-muted">
-            <li>• Acceso a oportunidades fuera de mercado (*off-market*) filtradas según mandato.</li>
-            <li>• Información estructurada y verificada tras la firma de confidencialidad.</li>
-            <li>• Interlocución directa con la propiedad y coordinación con sus asesores técnicos y legales.</li>
-            <li>• Búsqueda proactiva a medida cuando el perfil de activo no figura en cartera pública.</li>
-          </ul>
+        <div class="surface-elevated relative flex flex-col justify-between overflow-hidden p-8">
+          <span class="absolute inset-x-0 top-0 h-0.5 bg-navy/85" aria-hidden="true"></span>
+          <div>
+            <span class="font-serif text-sm uppercase tracking-[0.18em] text-gold-dark">Adquisición</span>
+            <h3 class="mt-2 font-serif text-2xl font-medium text-navy">
+              Para inversores (Búsqueda y adquisición)
+            </h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-muted">
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Acceso a oportunidades fuera de mercado (<em>off-market</em>) filtradas según mandato.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Información estructurada y verificada tras la firma de confidencialidad.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Interlocución directa con la propiedad y coordinación con sus asesores técnicos y legales.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-gold-dark" aria-hidden="true">—</span>
+                <span>Búsqueda proactiva a medida cuando el perfil de activo no figura en cartera pública.</span>
+              </li>
+            </ul>
+          </div>
           <a
             href={withBase('/cartera')}
-            class="mt-6 inline-block text-xs font-semibold uppercase tracking-widest text-bronze-dark underline underline-offset-4"
+            class="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-navy underline decoration-gold underline-offset-8 transition-colors hover:text-gold-dark"
           >
             Ver cartera confidencial →
           </a>
@@ -67,30 +121,63 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <section class="bg-limestone py-16">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-serif text-3xl font-medium text-slate-deep">
+  <!-- Asset Typologies -->
+  <section class="bg-limestone py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-gold-dark">Especialización</p>
+      <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
+      <h2 class="mt-4 font-serif text-3xl font-medium text-navy sm:text-4xl">
         Tipologías de activos
       </h2>
-      <div class="mt-8 space-y-6">
-        <div class="border-l-2 border-bronze pl-6">
-          <h3 class="font-serif text-2xl font-medium text-slate-deep">Hoteles y activos turísticos</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+
+      <div class="mt-10 divide-y divide-border-warm border-y border-border-warm">
+        <div class="grid gap-4 py-8 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-4">
+            <span class="font-serif text-sm text-gold-dark">01</span>
+            <h3 class="mt-1 font-serif text-2xl font-medium text-navy">
+              Hoteles y activos turísticos
+            </h3>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-muted md:col-span-8 md:pt-5 md:text-base">
             Establecimientos hoteleros urbanos y vacacionales, hoteles boutique, aparthoteles y proyectos turísticos con potencial de reposicionamiento en la Costa Brava, Girona y Barcelona.
           </p>
         </div>
-        <div class="border-l-2 border-bronze pl-6">
-          <h3 class="font-serif text-2xl font-medium text-slate-deep">Propiedades de lujo y singulares</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+
+        <div class="grid gap-4 py-8 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-4">
+            <span class="font-serif text-sm text-gold-dark">02</span>
+            <h3 class="mt-1 font-serif text-2xl font-medium text-navy">
+              Propiedades de lujo y singulares
+            </h3>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-muted md:col-span-8 md:pt-5 md:text-base">
             Villas en primera línea o zonas prime, masías catalogadas, fincas agrícolas o forestales con vivienda señorial y activos residenciales de alto valor patrimonial.
           </p>
         </div>
-        <div class="border-l-2 border-bronze pl-6">
-          <h3 class="font-serif text-2xl font-medium text-slate-deep">Negocios únicos</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+
+        <div class="grid gap-4 py-8 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-4">
+            <span class="font-serif text-sm text-gold-dark">03</span>
+            <h3 class="mt-1 font-serif text-2xl font-medium text-navy">
+              Negocios únicos
+            </h3>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-muted md:col-span-8 md:pt-5 md:text-base">
             Empresas y explotaciones singulares con arraigo territorial: bodegas, restauración de referencia, instalaciones deportivas o náuticas y negocios familiares en relevo generacional.
           </p>
         </div>
+      </div>
+
+      <div class="mt-12 flex flex-wrap gap-4">
+        <a href={withBase('/como-trabajamos')} class="btn-navy px-7 py-3.5">
+          Conocer la metodología
+        </a>
+        <a
+          href={withBase('/contacto')}
+          class="inline-flex items-center justify-center border border-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors hover:bg-navy hover:text-limestone"
+        >
+          Contactar
+        </a>
       </div>
     </div>
   </section>
