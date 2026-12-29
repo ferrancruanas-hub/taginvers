@@ -17,6 +17,6 @@ export function withBase(path: string): string {
  * Open Graph tags, JSON-LD, and robots.txt.
  */
 export function toAbsoluteUrl(path: string, site?: URL): string {
-  const origin = site ? site.origin : (import.meta.env.SITE ?? 'https://ferrancruanas-hub.github.io');
+  const origin = site ? site.origin : (import.meta.env.SITE ?? 'https://taginvers.com');
   return new URL(withBase(path), origin).toString();
 }
