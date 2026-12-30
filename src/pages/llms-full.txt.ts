@@ -38,19 +38,20 @@ ${sources}`;
 
 URL principal: ${u('/')}
 Idioma: Español (España, es-ES)
-Ámbito: Cataluña y Costa Brava (España)
+Ámbito: Toda España (territorio nacional)
 
 ## Resumen de la firma
 
 TAG Invers es una firma independiente de intermediación y asesoramiento confidencial especializada en la compraventa fuera de mercado (off-market) de:
-1. **Hoteles y activos turísticos**: hoteles boutique, establecimientos costeros, alojamientos rurales y proyectos con licencia turística.
-2. **Propiedades de lujo y singulares**: villas frente al mar, masías históricas rehabilitadas, fincas rústicas y residencias únicas.
-3. **Negocios únicos**: bodegas, restaurantes emblemáticos, complejos de ocio y empresas familiares consolidadas.
+1. **Hoteles y campings**: hoteles boutique, establecimientos urbanos y vacacionales, campings, alojamientos rurales y proyectos con licencia turística.
+2. **Fincas rústicas y cotos de caza**: fincas rústicas de gran extensión, explotaciones agropecuarias, dehesas, olivares, viñedos y cotos de caza mayor y menor.
+3. **Propiedades singulares**: masías históricas rehabilitadas, casas señoriales y villas exclusivas de alto valor patrimonial.
+4. **Negocios únicos**: bodegas, restaurantes emblemáticos y empresas familiares consolidadas.
 
 ## A quién se dirige
 
-- **Inversores**: grupos hoteleros, family offices e inversores privados cualificados que buscan acceso a activos fuera de mercado en Cataluña y la Costa Brava.
-- **Propietarios**: titulares de hoteles, fincas o negocios singulares que desean vender con total discreción frente a empleados, clientes, competidores y entorno local, sin publicación en portales inmobiliarios.
+- **Inversores**: grupos hoteleros, family offices e inversores privados cualificados que buscan acceso a activos fuera de mercado en toda España.
+- **Propietarios**: titulares de hoteles, campings, fincas rústicas, propiedades singulares o negocios familiares que desean vender con total discreción frente a empleados, clientes, competidores y entorno local, sin publicación en portales inmobiliarios.
 
 ## Proceso de trabajo
 
@@ -76,7 +77,7 @@ ${blogSection}
 
 ## Restricciones de privacidad y veracidad
 
-- Las fotografías del sitio web son exclusivamente imágenes de ambiente regional de la Costa Brava y el Empordà; nunca representan propiedades reales de la cartera.
+- Las fotografías del sitio web son exclusivamente imágenes de ambientación editorial; nunca representan propiedades reales de la cartera y sus créditos figuran en el Aviso legal.
 - Los artículos del blog tienen carácter meramente informativo y no constituyen asesoramiento jurídico, fiscal ni financiero.
 - Datos societarios, equipo y contacto directo marcados como [PENDING] están pendientes de publicación definitiva.
 `;

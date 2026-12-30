@@ -7,11 +7,20 @@ const portfolio = defineCollection({
     .object({
       referenceCode: z.string().min(3).max(32),
       assetType: z.enum([
-        'Hotel / Activo turístico',
-        'Propiedad singular / Lujo',
-        'Negocio único',
+        'Hoteles y campings',
+        'Fincas rústicas y cotos de caza',
+        'Propiedades singulares',
+        'Negocios únicos',
       ]),
-      area: z.enum(['Costa Brava', 'Cataluña', 'Barcelona y entorno']),
+      area: z.enum([
+        'Cataluña y Costa Brava',
+        'Madrid y Centro',
+        'Andalucía y Sur',
+        'Levante y Baleares',
+        'Norte y Noroeste',
+        'Canarias',
+        'Ámbito nacional',
+      ]),
       priceRange: z.enum([
         '1 M€ – 3 M€',
         '3 M€ – 6 M€',

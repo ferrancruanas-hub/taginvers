@@ -7,18 +7,18 @@ import { withBase } from '../utils/paths';
 
 const portfolioItems = (await getCollection('portfolio'))
   .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
+  .slice(0, 4);
 ---
 
 <BaseLayout
   title={es.brand.name}
-  description="Intermediación y asesoramiento confidencial en compraventa de hoteles, propiedades de lujo y negocios únicos en Cataluña y la Costa Brava."
+  description="Intermediación y asesoramiento confidencial en toda España: hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares y negocios únicos."
 >
   <!-- Hero -->
   <section class="relative min-h-[76vh] flex items-center overflow-hidden border-b border-gold/30 bg-navy text-limestone">
     <img
       src={withBase('/images/costa-brava-amanecer.jpg')}
-      alt="Amanecer sobre la costa mediterránea y acantilados de la Costa Brava"
+      alt="Amanecer sobre la costa mediterránea"
       width="1000"
       height="750"
       loading="eager"
@@ -40,16 +40,16 @@ const portfolioItems = (await getCollection('portfolio'))
         <div class="flex items-center gap-4">
           <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
           <p class="eyebrow text-gold-light">
-            Cataluña y Costa Brava
+            Ámbito nacional · España
           </p>
         </div>
 
         <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory drop-shadow-[0_2px_16px_rgba(2,19,46,0.45)] sm:text-5xl lg:text-6xl">
-          Intermediación confidencial de hoteles, propiedades singulares y negocios únicos.
+          Intermediación confidencial de activos singulares y negocios únicos.
         </h1>
 
         <p class="mt-5 max-w-xl text-base leading-relaxed text-limestone/90 sm:text-lg">
-          Conectamos de forma directa y discreta a propietarios con inversores cualificados, fuera de los circuitos públicos habituales.
+          Conectamos de forma directa y discreta a propietarios con inversores cualificados en toda España, fuera de los circuitos públicos habituales.
         </p>
 
         <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -64,26 +64,20 @@ const portfolioItems = (await getCollection('portfolio'))
           </a>
         </div>
       </div>
-
-      <div class="mt-14 flex items-center justify-end lg:mt-16">
-        <p class="border border-limestone/20 bg-navy/55 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-limestone/80 backdrop-blur-sm">
-          Costa Brava — Imagen de ambiente regional
-        </p>
-      </div>
     </div>
   </section>
 
-  <!-- Regional Context & Editorial Intro -->
+  <!-- National Context & Editorial Intro -->
   <section class="border-b border-border-warm bg-ivory py-20 sm:py-24">
     <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
       <div class="lg:col-span-6">
-        <p class="eyebrow text-gold-dark">Arraigo territorial</p>
+        <p class="eyebrow text-gold-dark">Alcance nacional</p>
         <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
         <h2 class="mt-5 font-serif text-3xl font-medium leading-tight text-navy sm:text-4xl">
-          Presencia selectiva en un entorno de valor irrepetible.
+          Presencia selectiva en todo el territorio nacional.
         </h2>
         <p class="mt-5 text-sm leading-relaxed text-slate-muted sm:text-base">
-          Trabajamos operaciones fuera de mercado en el litoral de la Costa Brava, el Empordà, Girona y Barcelona. Cada mandato se gestiona con un conocimiento cercano del territorio, respeto absoluto a la propiedad y rigor documental.
+          Trabajamos operaciones fuera de mercado en toda España: desde enclaves turísticos costeros y archipiélagos hasta fincas rústicas, zonas vinícolas, patrimonio histórico y empresas familiares. Cada mandato se gestiona con conocimiento directo del activo, respeto absoluto a la propiedad y rigor documental.
         </p>
         <div class="mt-8 grid grid-cols-2 gap-6 border-t border-border-warm pt-6">
           <div>
@@ -97,22 +91,19 @@ const portfolioItems = (await getCollection('portfolio'))
         </div>
       </div>
 
-      <figure class="lg:col-span-6">
+      <div class="lg:col-span-6">
         <div class="overflow-hidden border border-border-warm bg-limestone p-2 shadow-sm">
           <img
-            src={withBase('/images/cala-pedrosa.jpg')}
-            alt="Cala virgen de aguas turquesas rodeada de pinos mediterráneos"
-            width="1280"
-            height="960"
+            src={withBase('/images/paisaje-patrimonial.jpg')}
+            alt="Paisaje abierto de viñedos, olivares y monte mediterráneo al atardecer en España"
+            width="1152"
+            height="864"
             loading="lazy"
             decoding="async"
             class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
           />
         </div>
-        <figcaption class="mt-3 text-xs tracking-wide text-slate-muted">
-          Costa Brava — Imagen de ambiente regional. No representa ningún activo concreto en cartera.
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </section>
 
@@ -124,7 +115,7 @@ const portfolioItems = (await getCollection('portfolio'))
           <p class="eyebrow text-gold-dark">Activos bajo mandato</p>
           <div class="hairline-gold-left mt-3 w-20" aria-hidden="true"></div>
           <h2 class="mt-4 font-serif text-3xl font-medium text-navy sm:text-4xl">
-            Especialización en tres categorías patrimoniales
+            Especialización en cuatro categorías patrimoniales
           </h2>
         </div>
         <a
@@ -135,15 +126,15 @@ const portfolioItems = (await getCollection('portfolio'))
         </a>
       </div>
 
-      <div class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
         <div class="surface-elevated relative overflow-hidden p-8">
           <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
           <span class="font-serif text-lg text-gold-dark">01</span>
           <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
-            Hoteles y activos turísticos
+            Hoteles y campings
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
-            Hoteles boutique, establecimientos costeros, alojamientos rurales con encanto y proyectos con licencia turística en ubicaciones consolidadas.
+            Hoteles boutique, establecimientos urbanos y vacacionales, campings, alojamientos rurales y proyectos con licencia turística en destinos consolidados de toda España.
           </p>
         </div>
 
@@ -151,10 +142,10 @@ const portfolioItems = (await getCollection('portfolio'))
           <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
           <span class="font-serif text-lg text-gold-dark">02</span>
           <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
-            Propiedades de lujo y singulares
+            Fincas rústicas y cotos de caza
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
-            Villas frente al mar, masías históricas rehabilitadas, fincas rústicas de gran extensión y residencias únicas en Cataluña.
+            Fincas rústicas de gran extensión, explotaciones agropecuarias, dehesas, olivares, viñedos y cotos de caza mayor y menor en todo el territorio nacional.
           </p>
         </div>
 
@@ -162,10 +153,21 @@ const portfolioItems = (await getCollection('portfolio'))
           <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
           <span class="font-serif text-lg text-gold-dark">03</span>
           <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
+            Propiedades singulares
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted">
+            Masías históricas rehabilitadas, casas señoriales y villas exclusivas de alto valor arquitectónico y patrimonial en ubicaciones privilegiadas.
+          </p>
+        </div>
+
+        <div class="surface-elevated relative overflow-hidden p-8">
+          <span class="block h-0.5 w-full bg-gold/60 absolute inset-x-0 top-0" aria-hidden="true"></span>
+          <span class="font-serif text-lg text-gold-dark">04</span>
+          <h3 class="mt-4 font-serif text-2xl font-medium text-navy">
             Negocios únicos
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-muted">
-            Bodegas, restaurantes emblemáticos, complejos de ocio o empresas familiares con marca consolidada e inmueble asociado o sin él.
+            Bodegas, restaurantes emblemáticos y empresas familiares con marca consolidada en relevo generacional o expansión, con inmueble asociado o sin él.
           </p>
         </div>
       </div>
@@ -194,7 +196,7 @@ const portfolioItems = (await getCollection('portfolio'))
         </a>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
           portfolioItems.map((item) => (
             <PortfolioCard
@@ -214,7 +216,7 @@ const portfolioItems = (await getCollection('portfolio'))
   <section class="relative overflow-hidden bg-navy py-20 text-limestone sm:py-24">
     <img
       src={withBase('/images/castillo-peratallada.jpg')}
-      alt="Castillo y arquitectura medieval de piedra en Peratallada, Baix Empordà"
+      alt="Arquitectura histórica en piedra"
       width="4000"
       height="3000"
       loading="lazy"
@@ -238,9 +240,6 @@ const portfolioItems = (await getCollection('portfolio'))
         </p>
         <p class="mt-4 text-xs text-limestone/60">
           Trayectoria y cifras clave de operaciones: [PENDING]
-        </p>
-        <p class="mt-8 text-[11px] uppercase tracking-[0.16em] text-limestone/45">
-          Empordà — Imagen de ambiente regional
         </p>
       </div>
 

@@ -1,8 +1,8 @@
 export const es = {
   brand: {
     name: 'TAG Invers',
-    tagline: 'Asesoramiento e intermediación confidencial en Cataluña y la Costa Brava',
-    location: 'Cataluña y Costa Brava',
+    tagline: 'Asesoramiento e intermediación confidencial en toda España',
+    location: 'Ámbito nacional · España',
   },
   nav: [
     { label: 'Inicio', href: '/' },
@@ -16,7 +16,7 @@ export const es = {
   ],
   footer: {
     description:
-      'Firma independiente de intermediación y asesoramiento en compraventa de hoteles, propiedades singulares y negocios únicos en Cataluña y la Costa Brava.',
+      'Firma independiente de intermediación y asesoramiento en compraventa de hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares y negocios únicos en toda España.',
     sectionsTitle: 'Navegación',
     legalTitle: 'Información legal',
     contactTitle: 'Contacto directo',
