@@ -25,7 +25,7 @@ export const es = {
       { label: 'Política de privacidad', href: '/politica-de-privacidad' },
       { label: 'Política de cookies', href: '/politica-de-cookies' },
     ],
-    pendingNotice: 'Datos societarios y de contacto directo: [PENDING]',
+    pendingNotice: 'Datos societarios: [PENDING]',
     copyright: 'TAG Invers. Todos los derechos reservados.',
   },
   cta: {

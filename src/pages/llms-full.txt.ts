@@ -70,6 +70,7 @@ Nota: Ninguna oportunidad incluye nombres, direcciones, cifras exactas ni fotogr
 ${portfolioRows}
 
 Solicitar información sobre una oportunidad: ${u('/contacto/')}
+Contacto directo: taginvers@gmail.com · +34 625 697 376 · Oficina en Platja d'Aro, Girona
 
 ## Artículos publicados en el blog
 
@@ -79,7 +80,7 @@ ${blogSection}
 
 - Las fotografías del sitio web son exclusivamente imágenes de ambientación editorial; nunca representan propiedades reales de la cartera y sus créditos figuran en el Aviso legal.
 - Los artículos del blog tienen carácter meramente informativo y no constituyen asesoramiento jurídico, fiscal ni financiero.
-- Datos societarios, equipo y contacto directo marcados como [PENDING] están pendientes de publicación definitiva.
+- Datos societarios y equipo marcados como [PENDING] están pendientes de publicación definitiva.
 `;
 
   return new Response(body, {

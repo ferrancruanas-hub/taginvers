@@ -74,8 +74,19 @@ const year = new Date().getFullYear();
         </ul>
         <div class="mt-6 border-t border-gold/15 pt-4 text-xs text-limestone/70">
           <p class="font-medium text-limestone/90">{es.footer.contactTitle}</p>
-          <p class="mt-1.5">Email: [PENDING]</p>
-          <p>Teléfono: [PENDING]</p>
+          <p class="mt-1.5">
+            Email:{' '}
+            <a href="mailto:taginvers@gmail.com" class="transition-colors hover:text-gold-light">
+              taginvers@gmail.com
+            </a>
+          </p>
+          <p class="mt-0.5">
+            Teléfono:{' '}
+            <a href="tel:+34625697376" class="transition-colors hover:text-gold-light">
+              +34 625 697 376
+            </a>
+          </p>
+          <p class="mt-0.5">Oficina: Platja d'Aro, Girona</p>
           <p class="mt-2.5">
             <a href={withBase('/contacto')} class="text-gold underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-light">
               Formulario confidencial →

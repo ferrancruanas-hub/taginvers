@@ -223,11 +223,19 @@ const FORM_ENDPOINT = '[PENDING]';
           <dl class="space-y-4 text-sm">
             <div>
               <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Correo</dt>
-              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
+              <dd class="mt-0.5 font-medium text-ivory">
+                <a href="mailto:taginvers@gmail.com" class="transition-colors hover:text-gold-light">
+                  taginvers@gmail.com
+                </a>
+              </dd>
             </div>
             <div>
               <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Teléfono</dt>
-              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
+              <dd class="mt-0.5 font-medium text-ivory">
+                <a href="tel:+34625697376" class="transition-colors hover:text-gold-light">
+                  +34 625 697 376
+                </a>
+              </dd>
             </div>
             <div>
               <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Ámbito</dt>
@@ -235,7 +243,7 @@ const FORM_ENDPOINT = '[PENDING]';
             </div>
             <div>
               <dt class="text-[11px] uppercase tracking-[0.16em] text-limestone/60">Oficina</dt>
-              <dd class="mt-0.5 font-medium text-ivory">[PENDING]</dd>
+              <dd class="mt-0.5 font-medium text-ivory">Platja d'Aro, Girona</dd>
             </div>
           </dl>
         </div>
@@ -314,7 +322,7 @@ const FORM_ENDPOINT = '[PENDING]';
     if (!endpoint || endpoint === '[PENDING]') {
       showFeedback(
         'warning',
-        'El envío automático del formulario está pendiente de configuración ([PENDING]). Por favor, utilice el contacto directo cuando esté habilitado.'
+        'El envío automático del formulario está pendiente de configuración ([PENDING]). Por favor, escríbanos directamente a taginvers@gmail.com o llámenos al +34 625 697 376.'
       );
       return;
     }
