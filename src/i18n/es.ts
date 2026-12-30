@@ -16,7 +16,7 @@ export const es = {
   ],
   footer: {
     description:
-      'Firma independiente de intermediación y asesoramiento en compraventa de hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares y negocios únicos en toda España.',
+      'Firma independiente de intermediación y asesoramiento en compraventa de hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares, negocios únicos y activos industriales y recursos naturales en toda España.',
     sectionsTitle: 'Navegación',
     legalTitle: 'Información legal',
     contactTitle: 'Contacto directo',

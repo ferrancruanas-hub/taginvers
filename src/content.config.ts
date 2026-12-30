@@ -11,6 +11,7 @@ const portfolio = defineCollection({
         'Fincas rústicas y cotos de caza',
         'Propiedades singulares',
         'Negocios únicos',
+        'Activos industriales y recursos naturales',
       ]),
       area: z.enum([
         'Cataluña y Costa Brava',

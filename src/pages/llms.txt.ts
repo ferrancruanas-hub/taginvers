@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# TAG Invers
 
-> Firma independiente de intermediación y asesoramiento confidencial para la compraventa de hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares y negocios únicos en toda España. Operativa fuera de mercado (off-market) bajo acuerdo de confidencialidad (NDA).
+> Firma independiente de intermediación y asesoramiento confidencial para la compraventa de hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares, negocios únicos y activos industriales y recursos naturales en toda España. Operativa fuera de mercado (off-market) bajo acuerdo de confidencialidad (NDA).
 
 Idioma principal: Español (España, es-ES).
 Ámbito geográfico: Toda España (territorio nacional).
@@ -26,7 +26,7 @@ Idioma principal: Español (España, es-ES).
 ## Secciones principales
 
 - [Inicio](${u('/')}): Propuesta de valor, categorías de activos y acceso directo para inversores y propietarios.
-- [Qué hacemos](${u('/que-hacemos/')}): Servicios de asesoramiento en compra y mandatos de venta discreta para hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares y negocios únicos.
+- [Qué hacemos](${u('/que-hacemos/')}): Servicios de asesoramiento en compra y mandatos de venta discreta para hoteles y campings, fincas rústicas y cotos de caza, propiedades singulares, negocios únicos y activos industriales y recursos naturales.
 - [Cartera confidencial](${u('/cartera/')}): Oportunidades anónimas identificadas únicamente por referencia, tipología, zona general, rango orientativo y estado (sin fotos ni direcciones).
 - [Cómo trabajamos](${u('/como-trabajamos/')}): Proceso paso a paso desde el primer contacto y la firma del acuerdo de confidencialidad (NDA) hasta la due diligence y el cierre.
 - [Vender tu activo](${u('/vender/')}): Información para propietarios que desean vender sin exposición en portales públicos.

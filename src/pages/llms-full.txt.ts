@@ -47,11 +47,12 @@ TAG Invers es una firma independiente de intermediación y asesoramiento confide
 2. **Fincas rústicas y cotos de caza**: fincas rústicas de gran extensión, explotaciones agropecuarias, dehesas, olivares, viñedos y cotos de caza mayor y menor.
 3. **Propiedades singulares**: masías históricas rehabilitadas, casas señoriales y villas exclusivas de alto valor patrimonial.
 4. **Negocios únicos**: bodegas, restaurantes emblemáticos y empresas familiares consolidadas.
+5. **Activos industriales y recursos naturales**: gasolineras, estaciones de servicio, canteras de mármol, manantiales de agua mineral y explotaciones singulares de recursos naturales.
 
 ## A quién se dirige
 
 - **Inversores**: grupos hoteleros, family offices e inversores privados cualificados que buscan acceso a activos fuera de mercado en toda España.
-- **Propietarios**: titulares de hoteles, campings, fincas rústicas, propiedades singulares o negocios familiares que desean vender con total discreción frente a empleados, clientes, competidores y entorno local, sin publicación en portales inmobiliarios.
+- **Propietarios**: titulares de hoteles, campings, fincas rústicas, propiedades singulares, negocios familiares o activos industriales y recursos naturales que desean vender con total discreción frente a empleados, clientes, competidores y entorno local, sin publicación en portales inmobiliarios.
 
 ## Proceso de trabajo
 
