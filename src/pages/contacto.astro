@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { es } from '../i18n/es';
 import { withBase } from '../utils/paths';
 
-// Replace '[PENDING]' with your public Formspree or Web3Forms endpoint URL when ready.
+// Pega aquí la URL /exec generada al desplegar scripts/google-apps-script-contact.gs desde taginvers@gmail.com.
 const FORM_ENDPOINT = '[PENDING]';
 ---
 
@@ -331,15 +331,28 @@ const FORM_ENDPOINT = '[PENDING]';
     if (submitBtn) submitBtn.disabled = true;
     try {
       const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
       const res = await fetch(endpoint, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       });
-      if (res.ok) {
+
+      let ok = res.ok;
+      try {
+        const result = await res.json();
+        if (typeof result?.ok === 'boolean') ok = result.ok;
+      } catch {
+        // Fallback to HTTP status if response body is opaque/non-JSON
+      }
+
+      if (ok) {
         form.reset();
         syncProfileUI();
-        showFeedback('success', 'Gracias. Hemos recibido su consulta y le responderemos de forma confidencial.');
+        showFeedback(
+          'success',
+          'Gracias. Hemos recibido su consulta y le hemos enviado un correo de confirmación. Nos pondremos en contacto con usted lo antes posible.'
+        );
       } else {
         showFeedback('error', 'No se pudo enviar la consulta en este momento. Inténtelo de nuevo más tarde.');
       }
