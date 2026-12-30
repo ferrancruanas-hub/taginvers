@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
+import AssetSlideshow from '../components/AssetSlideshow.astro';
 import { getCollection } from 'astro:content';
 import { es } from '../i18n/es';
 import { withBase } from '../utils/paths';
@@ -8,6 +9,51 @@ import { withBase } from '../utils/paths';
 const portfolioItems = (await getCollection('portfolio'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4);
+
+const showcaseSlides = [
+  {
+    src: '/images/paisaje-patrimonial.jpg',
+    alt: 'Paisaje abierto de viñedos, olivares y monte mediterráneo al atardecer en España',
+    width: 1152,
+    height: 864,
+  },
+  {
+    src: '/images/carrusel-hotel.jpg',
+    alt: 'Terraza y piscina de hotel mediterráneo con vistas al mar',
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: '/images/carrusel-mansion-costa.jpg',
+    alt: 'Mansión singular en primera línea de costa rocosa mediterránea al atardecer',
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: '/images/carrusel-manantial.jpg',
+    alt: 'Manantial natural de agua cristalina brotando sobre roca y musgo',
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: '/images/carrusel-cantera-marmol.jpg',
+    alt: 'Cantera de mármol blanco con bancos escalonados bajo cielo despejado',
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: '/images/carrusel-gasolinera.jpg',
+    alt: 'Surtidores de estación de servicio moderna',
+    width: 1200,
+    height: 900,
+  },
+  {
+    src: '/images/carrusel-finca-rustica.jpg',
+    alt: 'Finca rústica y dehesa de encinas en paisaje abierto',
+    width: 1200,
+    height: 900,
+  },
+];
 ---
 
 <BaseLayout
@@ -92,17 +138,7 @@ const portfolioItems = (await getCollection('portfolio'))
       </div>
 
       <div class="lg:col-span-6">
-        <div class="overflow-hidden border border-border-warm bg-limestone p-2 shadow-sm">
-          <img
-            src={withBase('/images/paisaje-patrimonial.jpg')}
-            alt="Paisaje abierto de viñedos, olivares y monte mediterráneo al atardecer en España"
-            width="1152"
-            height="864"
-            loading="lazy"
-            decoding="async"
-            class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
-          />
-        </div>
+        <AssetSlideshow slides={showcaseSlides} intervalMs={3000} />
       </div>
     </div>
   </section>

@@ -1,0 +1,282 @@
+---
+import { withBase } from '../utils/paths';
+
+export interface SlideItem {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface Props {
+  slides: SlideItem[];
+  intervalMs?: number;
+}
+
+const { slides, intervalMs = 3000 } = Astro.props;
+---
+
+<div
+  class="asset-slideshow overflow-hidden border border-border-warm bg-limestone p-2 shadow-sm select-none"
+  data-interval={intervalMs}
+  role="region"
+  aria-roledescription="carrusel"
+  aria-label="Galería visual de tipologías de activos"
+>
+  <div class="slideshow-stage relative aspect-[4/3] w-full overflow-hidden bg-navy/10 touch-pan-y">
+    {
+      slides.map((slide, idx) => (
+        <img
+          src={withBase(slide.src)}
+          alt={slide.alt}
+          width={slide.width}
+          height={slide.height}
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable="false"
+          data-slide-index={idx}
+          aria-hidden={idx === 0 ? 'false' : 'true'}
+          class={`slideshow-img absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
+            idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'
+          }`}
+        />
+      ))
+    }
+
+    <!-- Subtle bottom gradient solely for control legibility (no captions) -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-navy/55 via-navy/20 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Minimal Previous / Next controls -->
+    <button
+      type="button"
+      class="slideshow-prev absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/35 bg-navy/55 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:bg-navy/80 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-gold"
+      aria-label="Imagen anterior"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="slideshow-next absolute right-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/35 bg-navy/55 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:bg-navy/80 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-gold"
+      aria-label="Imagen siguiente"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Bottom bar: indicator dots + pause/play toggle (ideal for mobile touch) -->
+    <div class="absolute inset-x-0 bottom-3 z-30 flex items-center justify-between px-3.5">
+      <div class="flex items-center gap-1.5" role="tablist" aria-label="Seleccionar imagen">
+        {
+          slides.map((_, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-label={`Ver imagen ${idx + 1} de ${slides.length}`}
+              data-dot-index={idx}
+              class={`slideshow-dot h-1.5 rounded-full transition-all duration-300 ${
+                idx === 0 ? 'w-6 bg-gold' : 'w-2 bg-ivory/60 hover:bg-ivory'
+              }`}
+            />
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        class="slideshow-toggle flex h-8 w-8 items-center justify-center rounded-full border border-ivory/35 bg-navy/60 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:bg-navy/85 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-gold"
+        aria-label="Pausar pase automático"
+        aria-pressed="false"
+      >
+        <svg class="icon-pause h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg class="icon-play hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.asset-slideshow').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLImageElement>('.slideshow-img'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('.slideshow-dot'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('.slideshow-prev');
+    const nextBtn = root.querySelector<HTMLButtonElement>('.slideshow-next');
+    const toggleBtn = root.querySelector<HTMLButtonElement>('.slideshow-toggle');
+    const iconPause = root.querySelector<SVGElement>('.icon-pause');
+    const iconPlay = root.querySelector<SVGElement>('.icon-play');
+    const stage = root.querySelector<HTMLElement>('.slideshow-stage');
+
+    if (slides.length <= 1) return;
+
+    const intervalMs = Number(root.dataset.interval) || 3000;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 0;
+    let userPaused = prefersReducedMotion;
+    let hoverPaused = false;
+    let timerId: number | null = null;
+
+    function updateToggleUI() {
+      const paused = userPaused;
+      toggleBtn?.setAttribute('aria-pressed', String(paused));
+      toggleBtn?.setAttribute(
+        'aria-label',
+        paused ? 'Reanudar pase automático' : 'Pausar pase automático'
+      );
+      iconPause?.classList.toggle('hidden', paused);
+      iconPlay?.classList.toggle('hidden', !paused);
+    }
+
+    function goTo(index: number) {
+      const nextIndex = (index + slides.length) % slides.length;
+      if (nextIndex === current) return;
+
+      slides[current].classList.remove('opacity-100', 'z-10');
+      slides[current].classList.add('opacity-0', 'z-0');
+      slides[current].setAttribute('aria-hidden', 'true');
+
+      slides[nextIndex].classList.remove('opacity-0', 'z-0');
+      slides[nextIndex].classList.add('opacity-100', 'z-10');
+      slides[nextIndex].setAttribute('aria-hidden', 'false');
+
+      dots[current]?.classList.remove('w-6', 'bg-gold');
+      dots[current]?.classList.add('w-2', 'bg-ivory/60');
+      dots[current]?.setAttribute('aria-selected', 'false');
+
+      dots[nextIndex]?.classList.remove('w-2', 'bg-ivory/60');
+      dots[nextIndex]?.classList.add('w-6', 'bg-gold');
+      dots[nextIndex]?.setAttribute('aria-selected', 'true');
+
+      current = nextIndex;
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (userPaused || hoverPaused || document.hidden) return;
+      timerId = window.setInterval(() => {
+        goTo(current + 1);
+      }, intervalMs);
+    }
+
+    // Desktop hover pause / resume
+    root.addEventListener('mouseenter', () => {
+      hoverPaused = true;
+      stopTimer();
+    });
+
+    root.addEventListener('mouseleave', () => {
+      hoverPaused = false;
+      startTimer();
+    });
+
+    // Buttons
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goTo(current - 1);
+      startTimer();
+    });
+
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goTo(current + 1);
+      startTimer();
+    });
+
+    toggleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userPaused = !userPaused;
+      updateToggleUI();
+      if (userPaused) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(dot.dataset.dotIndex);
+        if (!Number.isNaN(idx)) {
+          goTo(idx);
+          startTimer();
+        }
+      });
+    });
+
+    // Mobile touch swipe (left/right) and tap on image to pause/resume
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    stage?.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    stage?.addEventListener(
+      'touchend',
+      (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('button')) return;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) {
+            goTo(current + 1);
+          } else {
+            goTo(current - 1);
+          }
+          startTimer();
+        } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+          // Tap on mobile image toggles pause/resume
+          userPaused = !userPaused;
+          updateToggleUI();
+          if (userPaused) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    updateToggleUI();
+    startTimer();
+  });
+</script>
